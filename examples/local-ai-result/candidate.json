@@ -1,0 +1,4 @@
+{
+  "newFunction": "function notifyCustomer(order) {\n  return { ...order, notification: { event: \"order.accepted\" } };\n}",
+  "replacementLine": "return notifyCustomer(saveOrder(input));"
+}

@@ -1,0 +1,20 @@
+node_modules/
+.graph-private/
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+*.p12
+*.gw-lock
+*.tmp
+*.log
+coverage/
+dist/
+runtime/
+verification.txt
+# Keep local project/context data out of this software repository.
+/graphs/
+/cko-bundle*.json
+/cko-refs*.json
+/task.json

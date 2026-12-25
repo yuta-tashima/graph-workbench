@@ -1,0 +1,46 @@
+{
+  "fixtureOnly": true,
+  "model": {
+    "model": "qwen3.5:9b",
+    "modelToolCalls": 1,
+    "promptTokens": 755,
+    "outputTokens": 73,
+    "candidateSha256": "4b33ba59a2da4d60b648d264a07267c6256cd30ebd64a46dcdc744bfc162dcf7",
+    "candidateSourceSha256": "5419f0cbd7994d5fe6eb81104c54b4bdfc1354b0fbd8e6870b2d487ed6c7f6eb"
+  },
+  "prepared": {
+    "fixtureOnly": true,
+    "graphOrigin": "recorded actual local model proposal from RC3",
+    "hostSupplement": "source link and mock behavior constraint; fixture-only approval",
+    "baseSha256": "1accc8c94aa076cab5dc5a04bc54584d6fece1be3f3319a4746cff5918df73e7",
+    "proposalSha256": "f50bc1a431a16520bf51b02ba0c04418a0cf62290df2f247837e30a524901113",
+    "approvedSha256": "8c3aa22eba2e92d4d9be0d5ab346bd56e5e77aef891cfdd74b660db9081fe810",
+    "taskSha256": "d1c55967b7ad3f95b0a63d15b9db5e40f57435312a619dba274a341ad958ae50",
+    "preCodeStatus": "blocked",
+    "preCodeBlockers": [
+      {
+        "type": "LINK_UNVERIFIED",
+        "id": "l-notify-source",
+        "path": "src/order.js",
+        "status": "unverified"
+      },
+      {
+        "type": "CALL_NOT_CONFIRMED",
+        "id": "n-create-to-notify",
+        "status": "unconfirmed"
+      }
+    ],
+    "sourceSha256": "312060e06af52fb65c7782eb5e135826652aeb6e80e00ae84caae548f21e5c7a"
+  },
+  "postCodeStatus": "review-required",
+  "blockedBefore": 2,
+  "blockedAfter": 0,
+  "callObserved": true,
+  "anchorsMatched": 6,
+  "existingTestsPassed": true,
+  "independentChecks": 4,
+  "sourceSha256": "5419f0cbd7994d5fe6eb81104c54b4bdfc1354b0fbd8e6870b2d487ed6c7f6eb",
+  "finalGraphSha256": "b187ca5e9442ce563890b884dceecee688ec170030965f040779bcd9dcf8691e",
+  "originalFixtureUnchanged": true,
+  "externalNotificationSent": false
+}

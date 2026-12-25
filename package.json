@@ -1,0 +1,24 @@
+{
+  "name": "graph-workbench",
+  "version": "0.6.0-rc.4",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "node build.mjs && node scripts/build-cko-sample.mjs && node scripts/build-local-ai-sample.mjs",
+    "test": "node --test test/*.test.mjs",
+    "start": "node src/server.mjs",
+    "graph": "node src/cli.mjs",
+    "mcp": "node src/mcp.mjs",
+    "verify:cycle": "node --test test/ai-cycle.test.mjs",
+    "verify:public": "node scripts/verify-public.mjs"
+  },
+  "optionalDependencies": {
+    "@babel/parser": "^7.26.0",
+    "@babel/traverse": "^7.26.0"
+  },
+  "description": "AI-authored hierarchical directed graphs with local read-only viewing and source traceability"
+}

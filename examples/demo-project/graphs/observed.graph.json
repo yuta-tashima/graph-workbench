@@ -1,0 +1,447 @@
+{
+  "attrs": {
+    "analysis": {
+      "adapter": "Babel test adapter (explicit local bundle)",
+      "diagnostics": [],
+      "files": [
+        {
+          "path": "src/order.js",
+          "sha256": "312060e06af52fb65c7782eb5e135826652aeb6e80e00ae84caae548f21e5c7a"
+        }
+      ],
+      "limitations": [
+        "静的に束縛を解決できる直接呼出しが対象",
+        "型推論、動的ディスパッチ、DI、非同期順序、イベント実行、JSX描画、継承、再エクスポートは自動保証しない",
+        "外部パッケージや未解析ファイルは解決しない"
+      ],
+      "parsedFiles": 1,
+      "paths": [
+        "src"
+      ],
+      "resolvedCalls": 3,
+      "scannedFiles": 1,
+      "unresolvedCalls": 2
+    }
+  },
+  "edges": [
+    {
+      "attrs": {
+        "callSite": {
+          "endLine": 3,
+          "startLine": 3
+        },
+        "conditional": true
+      },
+      "evidence": {
+        "method": "static-analysis",
+        "note": "具体的な呼び出し先を解決できなかった。"
+      },
+      "id": "e-0dd0ab49553835d17361d728",
+      "kind": "unresolved-call",
+      "label": "Error",
+      "source": {
+        "nodeId": "f-2d6c2b757b6bde60ec767e39"
+      },
+      "target": {
+        "nodeId": "u-b028ae4e0642e7c5f58ee62e"
+      }
+    },
+    {
+      "attrs": {
+        "callSite": {
+          "endLine": 14,
+          "startLine": 14
+        },
+        "conditional": true
+      },
+      "evidence": {
+        "method": "static-analysis",
+        "note": "構文と字句束縛に基づく直接呼び出し候補。実行時の発生・順序は保証しない。"
+      },
+      "id": "e-6041a085005d1c3169cb5605",
+      "kind": "call",
+      "label": "saveOrder",
+      "source": {
+        "nodeId": "f-83b9a09a524dc3f7fbe53ee7"
+      },
+      "target": {
+        "nodeId": "f-54bd0bd903922e533bd9b069"
+      }
+    },
+    {
+      "attrs": {
+        "callSite": {
+          "endLine": 6,
+          "startLine": 6
+        },
+        "conditional": true
+      },
+      "evidence": {
+        "method": "static-analysis",
+        "note": "具体的な呼び出し先を解決できなかった。"
+      },
+      "id": "e-9bd9f3b4be4e7d6f6c67311c",
+      "kind": "unresolved-call",
+      "label": "items.every",
+      "source": {
+        "nodeId": "f-35287147560c18e8ad7ae4fb"
+      },
+      "target": {
+        "nodeId": "u-3f42f1cbaa1d0287ad538be3"
+      }
+    },
+    {
+      "attrs": {
+        "callSite": {
+          "endLine": 12,
+          "startLine": 12
+        },
+        "conditional": true
+      },
+      "evidence": {
+        "method": "static-analysis",
+        "note": "構文と字句束縛に基づく直接呼び出し候補。実行時の発生・順序は保証しない。"
+      },
+      "id": "e-c7abdfa44f7eaa6e2cd0e64e",
+      "kind": "call",
+      "label": "validate",
+      "source": {
+        "nodeId": "f-83b9a09a524dc3f7fbe53ee7"
+      },
+      "target": {
+        "nodeId": "f-2d6c2b757b6bde60ec767e39"
+      }
+    },
+    {
+      "attrs": {
+        "callSite": {
+          "endLine": 13,
+          "startLine": 13
+        },
+        "conditional": true
+      },
+      "evidence": {
+        "method": "static-analysis",
+        "note": "構文と字句束縛に基づく直接呼び出し候補。実行時の発生・順序は保証しない。"
+      },
+      "id": "e-d98e812ca710f38cdbc87355",
+      "kind": "call",
+      "label": "lookupStock",
+      "source": {
+        "nodeId": "f-83b9a09a524dc3f7fbe53ee7"
+      },
+      "target": {
+        "nodeId": "f-35287147560c18e8ad7ae4fb"
+      }
+    }
+  ],
+  "graphId": "observed-660bf427e16909a1",
+  "links": [
+    {
+      "id": "l-32542d0d756638a9efdb7397",
+      "language": "javascript",
+      "path": "src/order.js",
+      "role": "source",
+      "sha256": "312060e06af52fb65c7782eb5e135826652aeb6e80e00ae84caae548f21e5c7a",
+      "span": {
+        "endLine": 10,
+        "startLine": 8
+      },
+      "symbol": "saveOrder",
+      "target": {
+        "id": "f-54bd0bd903922e533bd9b069",
+        "kind": "node"
+      }
+    },
+    {
+      "id": "l-334c9f2478e0eb219e4133a2",
+      "language": "javascript",
+      "path": "src/order.js",
+      "role": "source",
+      "sha256": "312060e06af52fb65c7782eb5e135826652aeb6e80e00ae84caae548f21e5c7a",
+      "span": {
+        "endLine": 13,
+        "startLine": 13
+      },
+      "symbol": "lookupStock",
+      "target": {
+        "id": "e-d98e812ca710f38cdbc87355",
+        "kind": "edge"
+      }
+    },
+    {
+      "id": "l-36cb48254f58c48c6c721b8a",
+      "language": "javascript",
+      "path": "src/order.js",
+      "role": "source",
+      "sha256": "312060e06af52fb65c7782eb5e135826652aeb6e80e00ae84caae548f21e5c7a",
+      "span": {
+        "endLine": 3,
+        "startLine": 3
+      },
+      "symbol": "Error",
+      "target": {
+        "id": "e-0dd0ab49553835d17361d728",
+        "kind": "edge"
+      }
+    },
+    {
+      "id": "l-415bcb93ba602964922a7d8b",
+      "language": "javascript",
+      "path": "src/order.js",
+      "role": "source",
+      "sha256": "312060e06af52fb65c7782eb5e135826652aeb6e80e00ae84caae548f21e5c7a",
+      "span": {
+        "endLine": 15,
+        "startLine": 11
+      },
+      "symbol": "createOrder",
+      "target": {
+        "id": "f-83b9a09a524dc3f7fbe53ee7",
+        "kind": "node"
+      }
+    },
+    {
+      "id": "l-470aef57f35ef46c9d351426",
+      "language": "javascript",
+      "path": "src/order.js",
+      "role": "source",
+      "sha256": "312060e06af52fb65c7782eb5e135826652aeb6e80e00ae84caae548f21e5c7a",
+      "span": {
+        "endLine": 6,
+        "startLine": 6
+      },
+      "symbol": "lookupStock.(callback)",
+      "target": {
+        "id": "f-e1a05cb4f3b395cf30cc0f71",
+        "kind": "node"
+      }
+    },
+    {
+      "id": "l-6bc347f83e7d55ab14b0739a",
+      "language": "javascript",
+      "path": "src/order.js",
+      "role": "source",
+      "sha256": "312060e06af52fb65c7782eb5e135826652aeb6e80e00ae84caae548f21e5c7a",
+      "span": {
+        "endLine": 6,
+        "startLine": 6
+      },
+      "symbol": "items.every",
+      "target": {
+        "id": "e-9bd9f3b4be4e7d6f6c67311c",
+        "kind": "edge"
+      }
+    },
+    {
+      "id": "l-cc4215c3a1006ba58d1a0996",
+      "language": "javascript",
+      "path": "src/order.js",
+      "role": "source",
+      "sha256": "312060e06af52fb65c7782eb5e135826652aeb6e80e00ae84caae548f21e5c7a",
+      "span": {
+        "endLine": 7,
+        "startLine": 5
+      },
+      "symbol": "lookupStock",
+      "target": {
+        "id": "f-35287147560c18e8ad7ae4fb",
+        "kind": "node"
+      }
+    },
+    {
+      "id": "l-ceb639d749763c126f0bc9c7",
+      "language": "javascript",
+      "path": "src/order.js",
+      "role": "source",
+      "sha256": "312060e06af52fb65c7782eb5e135826652aeb6e80e00ae84caae548f21e5c7a",
+      "span": {
+        "endLine": 16,
+        "startLine": 1
+      },
+      "symbol": "(module)",
+      "target": {
+        "id": "m-5d3e13062933f1aafcaab228",
+        "kind": "node"
+      }
+    },
+    {
+      "id": "l-f7350fd07e5e8d74280e78ff",
+      "language": "javascript",
+      "path": "src/order.js",
+      "role": "source",
+      "sha256": "312060e06af52fb65c7782eb5e135826652aeb6e80e00ae84caae548f21e5c7a",
+      "span": {
+        "endLine": 4,
+        "startLine": 2
+      },
+      "symbol": "validate",
+      "target": {
+        "id": "f-2d6c2b757b6bde60ec767e39",
+        "kind": "node"
+      }
+    },
+    {
+      "id": "l-f929b41bf96e12c54f58afe0",
+      "language": "javascript",
+      "path": "src/order.js",
+      "role": "source",
+      "sha256": "312060e06af52fb65c7782eb5e135826652aeb6e80e00ae84caae548f21e5c7a",
+      "span": {
+        "endLine": 12,
+        "startLine": 12
+      },
+      "symbol": "validate",
+      "target": {
+        "id": "e-c7abdfa44f7eaa6e2cd0e64e",
+        "kind": "edge"
+      }
+    },
+    {
+      "id": "l-fda75aaa1d492467bb1a77f5",
+      "language": "javascript",
+      "path": "src/order.js",
+      "role": "source",
+      "sha256": "312060e06af52fb65c7782eb5e135826652aeb6e80e00ae84caae548f21e5c7a",
+      "span": {
+        "endLine": 14,
+        "startLine": 14
+      },
+      "symbol": "saveOrder",
+      "target": {
+        "id": "e-6041a085005d1c3169cb5605",
+        "kind": "edge"
+      }
+    }
+  ],
+  "nodes": [
+    {
+      "actor": "software",
+      "attrs": {
+        "anonymous": false,
+        "ordinal": 1,
+        "path": "src/order.js",
+        "symbol": "validate"
+      },
+      "evidence": {
+        "method": "static-analysis",
+        "note": "構文上の関数定義"
+      },
+      "id": "f-2d6c2b757b6bde60ec767e39",
+      "kind": "function",
+      "label": "validate",
+      "parentId": "m-5d3e13062933f1aafcaab228"
+    },
+    {
+      "actor": "software",
+      "attrs": {
+        "anonymous": false,
+        "ordinal": 1,
+        "path": "src/order.js",
+        "symbol": "lookupStock"
+      },
+      "evidence": {
+        "method": "static-analysis",
+        "note": "構文上の関数定義"
+      },
+      "id": "f-35287147560c18e8ad7ae4fb",
+      "kind": "function",
+      "label": "lookupStock",
+      "parentId": "m-5d3e13062933f1aafcaab228"
+    },
+    {
+      "actor": "software",
+      "attrs": {
+        "anonymous": false,
+        "ordinal": 1,
+        "path": "src/order.js",
+        "symbol": "saveOrder"
+      },
+      "evidence": {
+        "method": "static-analysis",
+        "note": "構文上の関数定義"
+      },
+      "id": "f-54bd0bd903922e533bd9b069",
+      "kind": "function",
+      "label": "saveOrder",
+      "parentId": "m-5d3e13062933f1aafcaab228"
+    },
+    {
+      "actor": "software",
+      "attrs": {
+        "anonymous": false,
+        "ordinal": 1,
+        "path": "src/order.js",
+        "symbol": "createOrder"
+      },
+      "evidence": {
+        "method": "static-analysis",
+        "note": "構文上の関数定義"
+      },
+      "id": "f-83b9a09a524dc3f7fbe53ee7",
+      "kind": "function",
+      "label": "createOrder",
+      "parentId": "m-5d3e13062933f1aafcaab228"
+    },
+    {
+      "actor": "software",
+      "attrs": {
+        "anonymous": true,
+        "ordinal": 1,
+        "path": "src/order.js",
+        "symbol": "lookupStock.(callback)"
+      },
+      "evidence": {
+        "method": "static-analysis",
+        "note": "無名関数: 構造内の順序で識別"
+      },
+      "id": "f-e1a05cb4f3b395cf30cc0f71",
+      "kind": "function",
+      "label": "lookupStock.(callback)",
+      "parentId": "f-35287147560c18e8ad7ae4fb"
+    },
+    {
+      "actor": "software",
+      "attrs": {
+        "path": "src/order.js",
+        "symbol": "(module)"
+      },
+      "evidence": {
+        "method": "static-analysis",
+        "note": "ファイルの構文解析"
+      },
+      "id": "m-5d3e13062933f1aafcaab228",
+      "kind": "module",
+      "label": "src/order.js"
+    },
+    {
+      "attrs": {
+        "expression": "items.every"
+      },
+      "evidence": {
+        "method": "static-analysis",
+        "note": "具体的な呼び出し先を解決できなかった。"
+      },
+      "id": "u-3f42f1cbaa1d0287ad538be3",
+      "kind": "unresolved",
+      "label": "未解決: items.every",
+      "parentId": "m-5d3e13062933f1aafcaab228"
+    },
+    {
+      "attrs": {
+        "expression": "Error"
+      },
+      "evidence": {
+        "method": "static-analysis",
+        "note": "具体的な呼び出し先を解決できなかった。"
+      },
+      "id": "u-b028ae4e0642e7c5f58ee62e",
+      "kind": "unresolved",
+      "label": "未解決: Error",
+      "parentId": "m-5d3e13062933f1aafcaab228"
+    }
+  ],
+  "role": "observed",
+  "schemaVersion": "0.1",
+  "title": "ソースコードの観測グラフ"
+}

@@ -1,0 +1,157 @@
+{
+  "attrs": {
+    "dispatchAuthorized": false,
+    "externalTransferAuthorized": false,
+    "includeText": true,
+    "planDigest": "sha256:cb1ccf2b6ee40d6472c11ddc71200d8f1965b91d5fac832aa592b30b4a922a84",
+    "resultReported": true,
+    "source": "cko-work-plan",
+    "visibility": "private"
+  },
+  "edges": [
+    {
+      "id": "depends-282fb34b1958abec9d027c3d",
+      "kind": "dependency",
+      "label": "先行作業の受理",
+      "source": {
+        "nodeId": "task-ac9fdb54b49398e40c548638"
+      },
+      "target": {
+        "nodeId": "task-33b10807f293113612fe79bd"
+      }
+    },
+    {
+      "id": "depends-551bfbabbb91476c3906cc03",
+      "kind": "dependency",
+      "label": "先行作業の受理",
+      "source": {
+        "nodeId": "task-33b10807f293113612fe79bd"
+      },
+      "target": {
+        "nodeId": "task-28635afc53e72609fc7a059e"
+      }
+    },
+    {
+      "condition": "不確定な結果や承認期限切れでは進まない。",
+      "id": "method-next-1cb8af410db2709c05a3ca73",
+      "kind": "transition",
+      "label": "既知の不採用が上限に達した場合",
+      "source": {
+        "nodeId": "method-74097ab71a1690e603aa9eaf"
+      },
+      "target": {
+        "nodeId": "method-3e460e6ffd174fccf24292f4"
+      }
+    }
+  ],
+  "graphId": "cko-plan-4d6c4f26593f65755ee03ce9",
+  "links": [],
+  "nodes": [
+    {
+      "attrs": {
+        "maxAttempts": 1,
+        "method": "report",
+        "priority": 1,
+        "reportedAttempts": 1
+      },
+      "description": "手法優先順位: 1\n最大試行: 1\n報告された試行: 1\nローカル呼出し予約数: 0",
+      "id": "method-21893406af2541de62e29e55",
+      "kind": "operation",
+      "label": "report · 1/1",
+      "parentId": "task-28635afc53e72609fc7a059e"
+    },
+    {
+      "attrs": {
+        "maxAttempts": 1,
+        "method": "rule-fallback",
+        "priority": 2,
+        "reportedAttempts": 1
+      },
+      "description": "手法優先順位: 2\n最大試行: 1\n報告された試行: 1\nローカル呼出し予約数: 0",
+      "id": "method-3e460e6ffd174fccf24292f4",
+      "kind": "operation",
+      "label": "rule-fallback · 1/1",
+      "parentId": "task-33b10807f293113612fe79bd"
+    },
+    {
+      "attrs": {
+        "maxAttempts": 2,
+        "method": "local-proposal",
+        "priority": 1,
+        "reportedAttempts": 2
+      },
+      "description": "手法優先順位: 1\n最大試行: 2\n報告された試行: 2\nローカル呼出し予約数: 2",
+      "id": "method-74097ab71a1690e603aa9eaf",
+      "kind": "operation",
+      "label": "local-proposal · 2/2",
+      "parentId": "task-33b10807f293113612fe79bd"
+    },
+    {
+      "attrs": {
+        "maxAttempts": 1,
+        "method": "baseline",
+        "priority": 1,
+        "reportedAttempts": 1
+      },
+      "description": "手法優先順位: 1\n最大試行: 1\n報告された試行: 1\nローカル呼出し予約数: 0",
+      "id": "method-e7caf80f64866b3d03ecd796",
+      "kind": "operation",
+      "label": "baseline · 1/1",
+      "parentId": "task-ac9fdb54b49398e40c548638"
+    },
+    {
+      "attrs": {
+        "dispatchAuthorized": false,
+        "planDigest": "sha256:cb1ccf2b6ee40d6472c11ddc71200d8f1965b91d5fac832aa592b30b4a922a84",
+        "resultReported": true,
+        "reviewRequired": true
+      },
+      "description": "CKOの計画を閲覧用に投影。Graph Workbenchは承認・実行・ジャーナル検証を行わない。\n計画ダイジェスト: sha256:cb1ccf2b6ee40d6472c11ddc71200d8f1965b91d5fac832aa592b30b4a922a84\n最大試行: 5\n外部費用上限: 0 micros\nローカル呼出し上限: 2\n目標: Check baseline, propose a repair, report verification.\n制約: Synthetic fixture only\n制約: No actual provider call or external fee\n報告状態: complete\n確定receiptの試行数: 5\nローカル呼出し予約数（実呼出し数ではない）: 2",
+      "id": "plan-policy",
+      "kind": "resource",
+      "label": "計画・承認条件"
+    },
+    {
+      "attrs": {
+        "acceptance": "report-checked",
+        "acceptanceDigest": "sha256:46afc8799fe69e6879f337a3dad6025a44cefeec8796bd0d44ba58f3a999aaeb",
+        "ckoTaskId": "report",
+        "maxAttempts": 1,
+        "resultStatus": "accepted"
+      },
+      "description": "目標: Complete report using reviewed methods\n完了条件ID: report-checked\n最大試行: 1\n状態: 受理（報告）\n試行: 1\nreceipt digest: sha256:c72343dec365b201f364dcd74e8b83becf48b42c043513598921c4c8d9c6af50",
+      "id": "task-28635afc53e72609fc7a059e",
+      "kind": "activity",
+      "label": "report · 受理（報告）"
+    },
+    {
+      "attrs": {
+        "acceptance": "repair-checked",
+        "acceptanceDigest": "sha256:1d98411b4e395edf6bc71e8577f8202a81617259a9e7c133db82a51ba149d82e",
+        "ckoTaskId": "repair",
+        "maxAttempts": 3,
+        "resultStatus": "accepted"
+      },
+      "description": "目標: Complete repair using reviewed methods\n完了条件ID: repair-checked\n最大試行: 3\n状態: 受理（報告）\n試行: 3\nreceipt digest: sha256:402d6f7c9a447b64e63ea80cd28e122dc738668a9a554670cf0ee16a8a310d75",
+      "id": "task-33b10807f293113612fe79bd",
+      "kind": "activity",
+      "label": "repair · 受理（報告）"
+    },
+    {
+      "attrs": {
+        "acceptance": "baseline-checked",
+        "acceptanceDigest": "sha256:6cd158f3396a6983d003221a12267483455ea7cc38f3ab69dd74304b52aeb845",
+        "ckoTaskId": "baseline",
+        "maxAttempts": 1,
+        "resultStatus": "accepted"
+      },
+      "description": "目標: Complete baseline using reviewed methods\n完了条件ID: baseline-checked\n最大試行: 1\n状態: 受理（報告）\n試行: 1\nreceipt digest: sha256:568145fe2cb7dbc0082ef9377094d56a169ff43bde18befda8db1488f51fa9b5",
+      "id": "task-ac9fdb54b49398e40c548638",
+      "kind": "activity",
+      "label": "baseline · 受理（報告）"
+    }
+  ],
+  "role": "design",
+  "schemaVersion": "0.1",
+  "title": "CKO計画（ローカル閲覧用・実行結果報告）"
+}

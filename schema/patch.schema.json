@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Graph Workbench atomic patch v0.1",
+  "type": "object",
+  "required": ["baseSha256", "operations"],
+  "additionalProperties": false,
+  "properties": {
+    "baseSha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "operations": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "oneOf": [
+          {"type": "object", "additionalProperties": false, "required": ["op", "collection", "value"], "properties": {"op": {"const": "add"}, "collection": {"$ref": "#/$defs/collection"}, "value": {"type": "object", "required": ["id"]}}},
+          {"type": "object", "additionalProperties": false, "required": ["op", "collection", "id", "value"], "properties": {"op": {"const": "replace"}, "collection": {"$ref": "#/$defs/collection"}, "id": {"$ref": "#/$defs/id"}, "value": {"type": "object", "required": ["id"]}}},
+          {"type": "object", "additionalProperties": false, "required": ["op", "collection", "id"], "properties": {"op": {"const": "remove"}, "collection": {"$ref": "#/$defs/collection"}, "id": {"$ref": "#/$defs/id"}}}
+        ]
+      }
+    }
+  },
+  "$defs": {
+    "id": {"type": "string","pattern":"^[a-z][a-z0-9._-]{0,95}$"},
+    "collection": {"enum": ["nodes","edges","ports","links","constraints"]}
+  }
+}

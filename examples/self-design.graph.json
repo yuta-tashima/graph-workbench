@@ -1,0 +1,2056 @@
+{
+  "attrs": {
+    "detail": "ソースリンクの関数名・行範囲・SHA-256を静的解析で確認。関係には要約を含む。",
+    "origin": "AIによる実装の構造要約（事後作成）",
+    "revision": "0.6.0-rc.2"
+  },
+  "constraints": [
+    {
+      "id": "c-mcp-tool-filter",
+      "rule": {
+        "edgeKind": "call",
+        "sourceNodeId": "n-mcp-protocol",
+        "targetNodeId": "n-mcp-tool-filter",
+        "type": "required-relation"
+      },
+      "statement": "公開リストと呼出し権限は同じフィルタ済み集合を使用する。書込権限は既存の--writeに従う。",
+      "target": {
+        "id": "n-mcp-protocol",
+        "kind": "node"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "evidence": {
+        "method": "ai-inferred",
+        "note": "実装の責務・データ参照関係をAIが要約。直接呼出しや実行順序を断定しない。"
+      },
+      "id": "e-ai-cli",
+      "kind": "event",
+      "label": "要求",
+      "source": {
+        "nodeId": "n-ai"
+      },
+      "target": {
+        "nodeId": "n-cli"
+      }
+    },
+    {
+      "evidence": {
+        "method": "ai-inferred",
+        "note": "実装の責務・データ参照関係をAIが要約。直接呼出しや実行順序を断定しない。"
+      },
+      "id": "e-ai-mcp-protocol",
+      "kind": "event",
+      "label": "要求",
+      "source": {
+        "nodeId": "n-ai"
+      },
+      "target": {
+        "nodeId": "n-mcp-protocol"
+      }
+    },
+    {
+      "evidence": {
+        "method": "ai-inferred",
+        "note": "実装の責務・データ参照関係をAIが要約。直接呼出しや実行順序を断定しない。"
+      },
+      "id": "e-ai-rest",
+      "kind": "event",
+      "label": "要求",
+      "source": {
+        "nodeId": "n-ai"
+      },
+      "target": {
+        "nodeId": "n-rest"
+      }
+    },
+    {
+      "evidence": {
+        "method": "static-analysis",
+        "note": "静的解析で直接呼び出し候補を確認。実行順序を表さない。"
+      },
+      "id": "e-analysis-apply-analysis-preview",
+      "kind": "call",
+      "label": "再解析",
+      "source": {
+        "nodeId": "n-analysis-apply"
+      },
+      "target": {
+        "nodeId": "n-analysis-preview"
+      }
+    },
+    {
+      "evidence": {
+        "method": "ai-inferred",
+        "note": "実装の責務・データ参照関係をAIが要約。直接呼出しや実行順序を断定しない。"
+      },
+      "id": "e-analysis-apply-observed-json",
+      "kind": "dependency",
+      "label": "観測保存",
+      "source": {
+        "nodeId": "n-analysis-apply"
+      },
+      "target": {
+        "nodeId": "n-observed-json"
+      }
+    },
+    {
+      "evidence": {
+        "method": "static-analysis",
+        "note": "静的解析で直接呼び出し候補を確認。実行順序を表さない。"
+      },
+      "id": "e-analysis-preview-analyze-code",
+      "kind": "call",
+      "label": "静的解析",
+      "source": {
+        "nodeId": "n-analysis-preview"
+      },
+      "target": {
+        "nodeId": "n-analyze-code"
+      }
+    },
+    {
+      "evidence": {
+        "method": "ai-inferred",
+        "note": "実装の責務・データ参照関係をAIが要約。直接呼出しや実行順序を断定しない。"
+      },
+      "id": "e-analysis-preview-load",
+      "kind": "dependency",
+      "label": "設計参照",
+      "source": {
+        "nodeId": "n-analysis-preview"
+      },
+      "target": {
+        "nodeId": "n-load"
+      }
+    },
+    {
+      "evidence": {
+        "method": "static-analysis",
+        "note": "静的解析で直接呼び出し候補を確認。実行順序を表さない。"
+      },
+      "id": "e-analysis-preview-match",
+      "kind": "call",
+      "label": "照合",
+      "source": {
+        "nodeId": "n-analysis-preview"
+      },
+      "target": {
+        "nodeId": "n-match"
+      }
+    },
+    {
+      "evidence": {
+        "method": "static-analysis",
+        "note": "静的解析で直接呼び出し候補を確認。実行順序を表さない。"
+      },
+      "id": "e-analyze-code-analyze-java",
+      "kind": "call",
+      "label": "Java解析",
+      "source": {
+        "nodeId": "n-analyze-code"
+      },
+      "target": {
+        "nodeId": "n-analyze-java"
+      }
+    },
+    {
+      "evidence": {
+        "method": "ai-inferred",
+        "note": "実装の責務・データ参照関係をAIが要約。直接呼出しや実行順序を断定しない。"
+      },
+      "id": "e-analyze-code-source-files",
+      "kind": "dependency",
+      "label": "解析対象",
+      "source": {
+        "nodeId": "n-analyze-code"
+      },
+      "target": {
+        "nodeId": "n-source-files"
+      }
+    },
+    {
+      "evidence": {
+        "method": "ai-inferred",
+        "note": "実装の責務・データ参照関係をAIが要約。直接呼出しや実行順序を断定しない。"
+      },
+      "id": "e-apply-design-json",
+      "kind": "dependency",
+      "label": "更新",
+      "source": {
+        "nodeId": "n-apply"
+      },
+      "target": {
+        "nodeId": "n-design-json"
+      }
+    },
+    {
+      "evidence": {
+        "method": "ai-inferred",
+        "note": "実装の責務・データ参照関係をAIが要約。直接呼出しや実行順序を断定しない。"
+      },
+      "id": "e-apply-preview",
+      "kind": "dependency",
+      "label": "再検証",
+      "source": {
+        "nodeId": "n-apply"
+      },
+      "target": {
+        "nodeId": "n-preview"
+      }
+    },
+    {
+      "evidence": {
+        "method": "static-analysis",
+        "note": "静的解析で直接呼び出し候補を確認。実行順序を表さない。"
+      },
+      "id": "e-check-analysis-preview",
+      "kind": "call",
+      "label": "再解析",
+      "source": {
+        "nodeId": "n-check"
+      },
+      "target": {
+        "nodeId": "n-analysis-preview"
+      }
+    },
+    {
+      "evidence": {
+        "method": "ai-inferred",
+        "note": "実装の責務・データ参照関係をAIが要約。直接呼出しや実行順序を断定しない。"
+      },
+      "id": "e-check-load",
+      "kind": "dependency",
+      "label": "設計参照",
+      "source": {
+        "nodeId": "n-check"
+      },
+      "target": {
+        "nodeId": "n-load"
+      }
+    },
+    {
+      "evidence": {
+        "method": "static-analysis",
+        "note": "静的解析で直接呼び出し候補を確認。実行順序を表さない。"
+      },
+      "id": "e-check-match",
+      "kind": "call",
+      "label": "照合",
+      "source": {
+        "nodeId": "n-check"
+      },
+      "target": {
+        "nodeId": "n-match"
+      }
+    },
+    {
+      "id": "e-cko-plan-project",
+      "kind": "dependency",
+      "label": "計画の投影",
+      "source": {
+        "nodeId": "n-cko-plan-cli"
+      },
+      "target": {
+        "nodeId": "n-cko-plan-project"
+      }
+    },
+    {
+      "id": "e-cko-plan-validate",
+      "kind": "dependency",
+      "label": "グラフ構造検証",
+      "source": {
+        "nodeId": "n-cko-plan-project"
+      },
+      "target": {
+        "nodeId": "n-validate"
+      }
+    },
+    {
+      "evidence": {
+        "method": "ai-inferred",
+        "note": "実コード上の責務関係を要約。直接呼出しを断定しない。"
+      },
+      "id": "e-cko-read",
+      "kind": "dependency",
+      "label": "設計参照",
+      "source": {
+        "nodeId": "n-cko-cli"
+      },
+      "target": {
+        "nodeId": "n-load"
+      }
+    },
+    {
+      "evidence": {
+        "method": "ai-inferred",
+        "note": "実コード上の責務関係を要約。直接呼出しを断定しない。"
+      },
+      "id": "e-cko-select",
+      "kind": "dependency",
+      "label": "選択引用",
+      "source": {
+        "nodeId": "n-cko-cli"
+      },
+      "target": {
+        "nodeId": "n-cko-select"
+      }
+    },
+    {
+      "evidence": {
+        "method": "ai-inferred",
+        "note": "実コード上の責務関係を要約。直接呼出しを断定しない。"
+      },
+      "id": "e-cko-validate",
+      "kind": "dependency",
+      "label": "構造確認",
+      "source": {
+        "nodeId": "n-cko-select"
+      },
+      "target": {
+        "nodeId": "n-validate"
+      }
+    },
+    {
+      "evidence": {
+        "method": "static-analysis",
+        "note": "静的解析で直接呼び出し候補を確認。実行順序を表さない。"
+      },
+      "id": "e-cli-analysis-preview",
+      "kind": "dependency",
+      "label": "解析・検証",
+      "source": {
+        "nodeId": "n-cli"
+      },
+      "target": {
+        "nodeId": "n-analysis-preview"
+      }
+    },
+    {
+      "evidence": {
+        "method": "ai-inferred",
+        "note": "実装の責務・データ参照関係をAIが要約。直接呼出しや実行順序を断定しない。"
+      },
+      "id": "e-cli-apply",
+      "kind": "dependency",
+      "label": "取得・更新",
+      "source": {
+        "nodeId": "n-cli"
+      },
+      "target": {
+        "nodeId": "n-apply"
+      }
+    },
+    {
+      "evidence": {
+        "method": "static-analysis",
+        "note": "静的解析で直接呼び出し候補を確認。実行順序を表さない。"
+      },
+      "id": "e-cli-check",
+      "kind": "dependency",
+      "label": "解析・検証",
+      "source": {
+        "nodeId": "n-cli"
+      },
+      "target": {
+        "nodeId": "n-check"
+      }
+    },
+    {
+      "evidence": {
+        "method": "ai-inferred",
+        "note": "実装の責務・データ参照関係をAIが要約。直接呼出しや実行順序を断定しない。"
+      },
+      "id": "e-cli-load",
+      "kind": "dependency",
+      "label": "取得・更新",
+      "source": {
+        "nodeId": "n-cli"
+      },
+      "target": {
+        "nodeId": "n-load"
+      }
+    },
+    {
+      "evidence": {
+        "method": "static-analysis",
+        "note": "静的解析で直接呼び出し候補を確認。実行順序を表さない。"
+      },
+      "id": "e-cli-task",
+      "kind": "dependency",
+      "label": "解析・検証",
+      "source": {
+        "nodeId": "n-cli"
+      },
+      "target": {
+        "nodeId": "n-task"
+      }
+    },
+    {
+      "evidence": {
+        "method": "ai-inferred",
+        "note": "実装の責務・データ参照関係をAIが要約。直接呼出しや実行順序を断定しない。"
+      },
+      "id": "e-compare-load-render",
+      "kind": "dependency",
+      "label": "比較表示",
+      "source": {
+        "nodeId": "n-compare-load"
+      },
+      "target": {
+        "nodeId": "n-render"
+      }
+    },
+    {
+      "evidence": {
+        "method": "ai-inferred",
+        "note": "実装の責務・データ参照関係をAIが要約。直接呼出しや実行順序を断定しない。"
+      },
+      "id": "e-compare-load-rest",
+      "kind": "dependency",
+      "label": "HTTP参照",
+      "source": {
+        "nodeId": "n-compare-load"
+      },
+      "target": {
+        "nodeId": "n-rest"
+      }
+    },
+    {
+      "evidence": {
+        "method": "static-analysis",
+        "note": "静的解析で直接呼び出し候補を確認。実行順序を表さない。"
+      },
+      "id": "e-draw-fit",
+      "kind": "call",
+      "label": "表示調整",
+      "source": {
+        "nodeId": "n-draw"
+      },
+      "target": {
+        "nodeId": "n-fit"
+      }
+    },
+    {
+      "evidence": {
+        "method": "ai-inferred",
+        "note": "実装の責務・データ参照関係をAIが要約。直接呼出しや実行順序を断定しない。"
+      },
+      "id": "e-impact-validate",
+      "kind": "dependency",
+      "label": "設計参照",
+      "source": {
+        "nodeId": "n-impact"
+      },
+      "target": {
+        "nodeId": "n-validate"
+      }
+    },
+    {
+      "evidence": {
+        "method": "ai-inferred",
+        "note": "実装の責務・データ参照関係をAIが要約。直接呼出しや実行順序を断定しない。"
+      },
+      "id": "e-inspect-git",
+      "kind": "dependency",
+      "label": "読取",
+      "source": {
+        "nodeId": "n-inspect"
+      },
+      "target": {
+        "nodeId": "n-git"
+      }
+    },
+    {
+      "evidence": {
+        "method": "ai-inferred",
+        "note": "実装の責務・データ参照関係をAIが要約。直接呼出しや実行順序を断定しない。"
+      },
+      "id": "e-inspect-source-files",
+      "kind": "dependency",
+      "label": "読取",
+      "source": {
+        "nodeId": "n-inspect"
+      },
+      "target": {
+        "nodeId": "n-source-files"
+      }
+    },
+    {
+      "evidence": {
+        "method": "ai-inferred",
+        "note": "実装の責務・データ参照関係をAIが要約。直接呼出しや実行順序を断定しない。"
+      },
+      "id": "e-load-design-json",
+      "kind": "dependency",
+      "label": "読取",
+      "source": {
+        "nodeId": "n-load"
+      },
+      "target": {
+        "nodeId": "n-design-json"
+      }
+    },
+    {
+      "evidence": {
+        "method": "ai-inferred",
+        "note": "実装の責務・データ参照関係をAIが要約。直接呼出しや実行順序を断定しない。"
+      },
+      "id": "e-load-git",
+      "kind": "dependency",
+      "label": "読取",
+      "source": {
+        "nodeId": "n-load"
+      },
+      "target": {
+        "nodeId": "n-git"
+      }
+    },
+    {
+      "evidence": {
+        "method": "ai-inferred",
+        "note": "実装の責務・データ参照関係をAIが要約。直接呼出しや実行順序を断定しない。"
+      },
+      "id": "e-load-validate",
+      "kind": "dependency",
+      "label": "構造チェック",
+      "source": {
+        "nodeId": "n-load"
+      },
+      "target": {
+        "nodeId": "n-validate"
+      }
+    },
+    {
+      "evidence": {
+        "method": "ai-inferred",
+        "note": "実装の責務・データ参照関係をAIが要約。直接呼出しや実行順序を断定しない。"
+      },
+      "id": "e-match-inspect",
+      "kind": "dependency",
+      "label": "設計参照",
+      "source": {
+        "nodeId": "n-match"
+      },
+      "target": {
+        "nodeId": "n-inspect"
+      }
+    },
+    {
+      "evidence": {
+        "method": "ai-inferred",
+        "note": "実装の責務・データ参照関係をAIが要約。直接呼出しや実行順序を断定しない。"
+      },
+      "id": "e-match-observed-json",
+      "kind": "dependency",
+      "label": "観測参照",
+      "source": {
+        "nodeId": "n-match"
+      },
+      "target": {
+        "nodeId": "n-observed-json"
+      }
+    },
+    {
+      "id": "e-mcp-protocol-filter",
+      "kind": "call",
+      "label": "許可するツールの選択",
+      "source": {
+        "nodeId": "n-mcp-protocol"
+      },
+      "target": {
+        "nodeId": "n-mcp-tool-filter"
+      }
+    },
+    {
+      "evidence": {
+        "method": "static-analysis",
+        "note": "静的解析で直接呼び出し候補を確認。実行順序を表さない。"
+      },
+      "id": "e-mcp-protocol-mcp-tools",
+      "kind": "call",
+      "label": "ツール登録",
+      "source": {
+        "nodeId": "n-mcp-protocol"
+      },
+      "target": {
+        "nodeId": "n-mcp-tools"
+      }
+    },
+    {
+      "evidence": {
+        "method": "ai-inferred",
+        "note": "実装の責務・データ参照関係をAIが要約。直接呼出しや実行順序を断定しない。"
+      },
+      "id": "e-mcp-tools-analysis-apply",
+      "kind": "dependency",
+      "label": "解析・検証",
+      "source": {
+        "nodeId": "n-mcp-tools"
+      },
+      "target": {
+        "nodeId": "n-analysis-apply"
+      }
+    },
+    {
+      "evidence": {
+        "method": "ai-inferred",
+        "note": "実装の責務・データ参照関係をAIが要約。直接呼出しや実行順序を断定しない。"
+      },
+      "id": "e-mcp-tools-analysis-preview",
+      "kind": "dependency",
+      "label": "解析・検証",
+      "source": {
+        "nodeId": "n-mcp-tools"
+      },
+      "target": {
+        "nodeId": "n-analysis-preview"
+      }
+    },
+    {
+      "evidence": {
+        "method": "ai-inferred",
+        "note": "実装の責務・データ参照関係をAIが要約。直接呼出しや実行順序を断定しない。"
+      },
+      "id": "e-mcp-tools-apply",
+      "kind": "dependency",
+      "label": "取得・更新",
+      "source": {
+        "nodeId": "n-mcp-tools"
+      },
+      "target": {
+        "nodeId": "n-apply"
+      }
+    },
+    {
+      "evidence": {
+        "method": "ai-inferred",
+        "note": "実装の責務・データ参照関係をAIが要約。直接呼出しや実行順序を断定しない。"
+      },
+      "id": "e-mcp-tools-check",
+      "kind": "dependency",
+      "label": "解析・検証",
+      "source": {
+        "nodeId": "n-mcp-tools"
+      },
+      "target": {
+        "nodeId": "n-check"
+      }
+    },
+    {
+      "evidence": {
+        "method": "ai-inferred",
+        "note": "実装の責務・データ参照関係をAIが要約。直接呼出しや実行順序を断定しない。"
+      },
+      "id": "e-mcp-tools-impact",
+      "kind": "dependency",
+      "label": "解析・検証",
+      "source": {
+        "nodeId": "n-mcp-tools"
+      },
+      "target": {
+        "nodeId": "n-impact"
+      }
+    },
+    {
+      "evidence": {
+        "method": "ai-inferred",
+        "note": "実装の責務・データ参照関係をAIが要約。直接呼出しや実行順序を断定しない。"
+      },
+      "id": "e-mcp-tools-load",
+      "kind": "dependency",
+      "label": "取得・更新",
+      "source": {
+        "nodeId": "n-mcp-tools"
+      },
+      "target": {
+        "nodeId": "n-load"
+      }
+    },
+    {
+      "evidence": {
+        "method": "ai-inferred",
+        "note": "実装の責務・データ参照関係をAIが要約。直接呼出しや実行順序を断定しない。"
+      },
+      "id": "e-mcp-tools-preview",
+      "kind": "dependency",
+      "label": "取得・更新",
+      "source": {
+        "nodeId": "n-mcp-tools"
+      },
+      "target": {
+        "nodeId": "n-preview"
+      }
+    },
+    {
+      "evidence": {
+        "method": "ai-inferred",
+        "note": "実装の責務・データ参照関係をAIが要約。直接呼出しや実行順序を断定しない。"
+      },
+      "id": "e-mcp-tools-task",
+      "kind": "dependency",
+      "label": "解析・検証",
+      "source": {
+        "nodeId": "n-mcp-tools"
+      },
+      "target": {
+        "nodeId": "n-task"
+      }
+    },
+    {
+      "evidence": {
+        "method": "ai-inferred",
+        "note": "実装の責務・データ参照関係をAIが要約。直接呼出しや実行順序を断定しない。"
+      },
+      "id": "e-merge-view-diff",
+      "kind": "dependency",
+      "label": "階層・表示",
+      "source": {
+        "nodeId": "n-merge-view"
+      },
+      "target": {
+        "nodeId": "n-diff"
+      }
+    },
+    {
+      "evidence": {
+        "method": "static-analysis",
+        "note": "静的解析で直接呼び出し候補を確認。実行順序を表さない。"
+      },
+      "id": "e-navigate-render",
+      "kind": "call",
+      "label": "再表示",
+      "source": {
+        "nodeId": "n-navigate"
+      },
+      "target": {
+        "nodeId": "n-render"
+      }
+    },
+    {
+      "evidence": {
+        "method": "ai-inferred",
+        "note": "実装の責務・データ参照関係をAIが要約。直接呼出しや実行順序を断定しない。"
+      },
+      "id": "e-patch-validate",
+      "kind": "dependency",
+      "label": "構造チェック",
+      "source": {
+        "nodeId": "n-patch"
+      },
+      "target": {
+        "nodeId": "n-validate"
+      }
+    },
+    {
+      "evidence": {
+        "method": "ai-inferred",
+        "note": "実装の責務・データ参照関係をAIが要約。直接呼出しや実行順序を断定しない。"
+      },
+      "id": "e-preview-load",
+      "kind": "dependency",
+      "label": "基準版",
+      "source": {
+        "nodeId": "n-preview"
+      },
+      "target": {
+        "nodeId": "n-load"
+      }
+    },
+    {
+      "evidence": {
+        "method": "static-analysis",
+        "note": "静的解析で直接呼び出し候補を確認。実行順序を表さない。"
+      },
+      "id": "e-preview-patch",
+      "kind": "call",
+      "label": "変更案",
+      "source": {
+        "nodeId": "n-preview"
+      },
+      "target": {
+        "nodeId": "n-patch"
+      }
+    },
+    {
+      "evidence": {
+        "method": "ai-inferred",
+        "note": "実装の責務・データ参照関係をAIが要約。直接呼出しや実行順序を断定しない。"
+      },
+      "id": "e-project-validate",
+      "kind": "dependency",
+      "label": "構造チェック",
+      "source": {
+        "nodeId": "n-project"
+      },
+      "target": {
+        "nodeId": "n-validate"
+      }
+    },
+    {
+      "evidence": {
+        "method": "static-analysis",
+        "note": "静的解析で直接呼び出し候補を確認。実行順序を表さない。"
+      },
+      "id": "e-render-draw",
+      "kind": "call",
+      "label": "座標を描画",
+      "source": {
+        "nodeId": "n-render"
+      },
+      "target": {
+        "nodeId": "n-draw"
+      }
+    },
+    {
+      "evidence": {
+        "method": "ai-inferred",
+        "note": "実装の責務・データ参照関係をAIが要約。直接呼出しや実行順序を断定しない。"
+      },
+      "id": "e-render-layout",
+      "kind": "dependency",
+      "label": "階層・表示",
+      "source": {
+        "nodeId": "n-render"
+      },
+      "target": {
+        "nodeId": "n-layout"
+      }
+    },
+    {
+      "evidence": {
+        "method": "static-analysis",
+        "note": "静的解析で直接呼び出し候補を確認。実行順序を表さない。"
+      },
+      "id": "e-render-merge-view",
+      "kind": "call",
+      "label": "差分投影",
+      "source": {
+        "nodeId": "n-render"
+      },
+      "target": {
+        "nodeId": "n-merge-view"
+      }
+    },
+    {
+      "evidence": {
+        "method": "ai-inferred",
+        "note": "実装の責務・データ参照関係をAIが要約。直接呼出しや実行順序を断定しない。"
+      },
+      "id": "e-render-project",
+      "kind": "dependency",
+      "label": "階層・表示",
+      "source": {
+        "nodeId": "n-render"
+      },
+      "target": {
+        "nodeId": "n-project"
+      }
+    },
+    {
+      "evidence": {
+        "method": "static-analysis",
+        "note": "静的解析で直接呼び出し候補を確認。実行順序を表さない。"
+      },
+      "id": "e-render-side",
+      "kind": "call",
+      "label": "詳細更新",
+      "source": {
+        "nodeId": "n-render"
+      },
+      "target": {
+        "nodeId": "n-side"
+      }
+    },
+    {
+      "evidence": {
+        "method": "ai-inferred",
+        "note": "実装の責務・データ参照関係をAIが要約。直接呼出しや実行順序を断定しない。"
+      },
+      "id": "e-rest-analysis-apply",
+      "kind": "dependency",
+      "label": "解析・検証",
+      "source": {
+        "nodeId": "n-rest"
+      },
+      "target": {
+        "nodeId": "n-analysis-apply"
+      }
+    },
+    {
+      "evidence": {
+        "method": "ai-inferred",
+        "note": "実装の責務・データ参照関係をAIが要約。直接呼出しや実行順序を断定しない。"
+      },
+      "id": "e-rest-analysis-preview",
+      "kind": "dependency",
+      "label": "解析・検証",
+      "source": {
+        "nodeId": "n-rest"
+      },
+      "target": {
+        "nodeId": "n-analysis-preview"
+      }
+    },
+    {
+      "evidence": {
+        "method": "ai-inferred",
+        "note": "実装の責務・データ参照関係をAIが要約。直接呼出しや実行順序を断定しない。"
+      },
+      "id": "e-rest-apply",
+      "kind": "dependency",
+      "label": "取得・更新",
+      "source": {
+        "nodeId": "n-rest"
+      },
+      "target": {
+        "nodeId": "n-apply"
+      }
+    },
+    {
+      "evidence": {
+        "method": "ai-inferred",
+        "note": "実装の責務・データ参照関係をAIが要約。直接呼出しや実行順序を断定しない。"
+      },
+      "id": "e-rest-check",
+      "kind": "dependency",
+      "label": "解析・検証",
+      "source": {
+        "nodeId": "n-rest"
+      },
+      "target": {
+        "nodeId": "n-check"
+      }
+    },
+    {
+      "evidence": {
+        "method": "ai-inferred",
+        "note": "実装の責務・データ参照関係をAIが要約。直接呼出しや実行順序を断定しない。"
+      },
+      "id": "e-rest-inspect",
+      "kind": "dependency",
+      "label": "取得・更新",
+      "source": {
+        "nodeId": "n-rest"
+      },
+      "target": {
+        "nodeId": "n-inspect"
+      }
+    },
+    {
+      "evidence": {
+        "method": "ai-inferred",
+        "note": "実装の責務・データ参照関係をAIが要約。直接呼出しや実行順序を断定しない。"
+      },
+      "id": "e-rest-layout",
+      "kind": "dependency",
+      "label": "取得・更新",
+      "source": {
+        "nodeId": "n-rest"
+      },
+      "target": {
+        "nodeId": "n-layout"
+      }
+    },
+    {
+      "evidence": {
+        "method": "ai-inferred",
+        "note": "実装の責務・データ参照関係をAIが要約。直接呼出しや実行順序を断定しない。"
+      },
+      "id": "e-rest-load",
+      "kind": "dependency",
+      "label": "取得・更新",
+      "source": {
+        "nodeId": "n-rest"
+      },
+      "target": {
+        "nodeId": "n-load"
+      }
+    },
+    {
+      "evidence": {
+        "method": "ai-inferred",
+        "note": "実装の責務・データ参照関係をAIが要約。直接呼出しや実行順序を断定しない。"
+      },
+      "id": "e-rest-preview",
+      "kind": "dependency",
+      "label": "取得・更新",
+      "source": {
+        "nodeId": "n-rest"
+      },
+      "target": {
+        "nodeId": "n-preview"
+      }
+    },
+    {
+      "evidence": {
+        "method": "ai-inferred",
+        "note": "実装の責務・データ参照関係をAIが要約。直接呼出しや実行順序を断定しない。"
+      },
+      "id": "e-rest-task",
+      "kind": "dependency",
+      "label": "解析・検証",
+      "source": {
+        "nodeId": "n-rest"
+      },
+      "target": {
+        "nodeId": "n-task"
+      }
+    },
+    {
+      "evidence": {
+        "method": "ai-inferred",
+        "note": "実装の責務・データ参照関係をAIが要約。直接呼出しや実行順序を断定しない。"
+      },
+      "id": "e-side-source",
+      "kind": "dependency",
+      "label": "コード参照",
+      "source": {
+        "nodeId": "n-side"
+      },
+      "target": {
+        "nodeId": "n-source"
+      }
+    },
+    {
+      "evidence": {
+        "method": "ai-inferred",
+        "note": "実装の責務・データ参照関係をAIが要約。直接呼出しや実行順序を断定しない。"
+      },
+      "id": "e-source-rest",
+      "kind": "dependency",
+      "label": "HTTP参照",
+      "source": {
+        "nodeId": "n-source"
+      },
+      "target": {
+        "nodeId": "n-rest"
+      }
+    },
+    {
+      "evidence": {
+        "method": "static-analysis",
+        "note": "静的解析で直接呼び出し候補を確認。実行順序を表さない。"
+      },
+      "id": "e-sync-render",
+      "kind": "call",
+      "label": "表示更新",
+      "source": {
+        "nodeId": "n-sync"
+      },
+      "target": {
+        "nodeId": "n-render"
+      }
+    },
+    {
+      "evidence": {
+        "method": "ai-inferred",
+        "note": "実装の責務・データ参照関係をAIが要約。直接呼出しや実行順序を断定しない。"
+      },
+      "id": "e-sync-rest",
+      "kind": "dependency",
+      "label": "HTTP参照",
+      "source": {
+        "nodeId": "n-sync"
+      },
+      "target": {
+        "nodeId": "n-rest"
+      }
+    },
+    {
+      "evidence": {
+        "method": "ai-inferred",
+        "note": "実装の責務・データ参照関係をAIが要約。直接呼出しや実行順序を断定しない。"
+      },
+      "id": "e-task-load",
+      "kind": "dependency",
+      "label": "設計参照",
+      "source": {
+        "nodeId": "n-task"
+      },
+      "target": {
+        "nodeId": "n-load"
+      }
+    }
+  ],
+  "graphId": "graph-workbench-self",
+  "links": [
+    {
+      "id": "l-analysis-apply",
+      "language": "javascript",
+      "path": "src/observation.mjs",
+      "role": "source",
+      "sha256": "447e0c7f27f6e22ab963ab08acb5d18283c703a4cce56220a405743e307b237b",
+      "span": {
+        "endLine": 59,
+        "startLine": 46
+      },
+      "symbol": "applyAnalysis",
+      "target": {
+        "id": "n-analysis-apply",
+        "kind": "node"
+      }
+    },
+    {
+      "id": "l-analysis-preview",
+      "language": "javascript",
+      "path": "src/observation.mjs",
+      "role": "source",
+      "sha256": "447e0c7f27f6e22ab963ab08acb5d18283c703a4cce56220a405743e307b237b",
+      "span": {
+        "endLine": 45,
+        "startLine": 39
+      },
+      "symbol": "previewAnalysis",
+      "target": {
+        "id": "n-analysis-preview",
+        "kind": "node"
+      }
+    },
+    {
+      "id": "l-analyze-code",
+      "language": "javascript",
+      "path": "src/analyze.mjs",
+      "role": "source",
+      "sha256": "74e6286d29b49399cb0a444074800e1c12975f9e721d19ec5c8424bab9af9bee",
+      "span": {
+        "endLine": 155,
+        "startLine": 112
+      },
+      "symbol": "analyzeCode",
+      "target": {
+        "id": "n-analyze-code",
+        "kind": "node"
+      }
+    },
+    {
+      "id": "l-analyze-java",
+      "language": "javascript",
+      "path": "src/java-analysis.mjs",
+      "role": "source",
+      "sha256": "787f48185e18f970d6a47b0fc7fcc7be7ce4487a48ea16a6538e6739bc4d347b",
+      "span": {
+        "endLine": 25,
+        "startLine": 3
+      },
+      "symbol": "analyzeJava",
+      "target": {
+        "id": "n-analyze-java",
+        "kind": "node"
+      }
+    },
+    {
+      "id": "l-apply",
+      "language": "javascript",
+      "path": "src/store.mjs",
+      "role": "source",
+      "sha256": "d01dec8b099bbadddd015b19426a2a85e319a2031a5ca4526f4dac5ea919c767",
+      "span": {
+        "endLine": 53,
+        "startLine": 43
+      },
+      "symbol": "ProjectStore.apply",
+      "target": {
+        "id": "n-apply",
+        "kind": "node"
+      }
+    },
+    {
+      "id": "l-check",
+      "language": "javascript",
+      "path": "src/planning.mjs",
+      "role": "source",
+      "sha256": "fe319cc118054c26d645d226752edd88991613da5d630aa2750ead3b1959a794",
+      "span": {
+        "endLine": 63,
+        "startLine": 28
+      },
+      "symbol": "checkTask",
+      "target": {
+        "id": "n-check",
+        "kind": "node"
+      }
+    },
+    {
+      "id": "l-cko-cli",
+      "language": "javascript",
+      "path": "scripts/cko-refs.mjs",
+      "role": "source",
+      "sha256": "e0a1dcb3655fea9ace43a655ed4715386aa57dea54308ddadbc82af20dc6836f",
+      "span": {
+        "endLine": 27,
+        "startLine": 1
+      },
+      "symbol": "(module)",
+      "target": {
+        "id": "n-cko-cli",
+        "kind": "node"
+      }
+    },
+    {
+      "id": "l-cko-plan-cli",
+      "language": "javascript",
+      "path": "scripts/cko-plan.mjs",
+      "role": "source",
+      "sha256": "6c958460323b00c0ed93e7f8487797148ad02073f770d502689ccb11be24797e",
+      "span": {
+        "endLine": 14,
+        "startLine": 1
+      },
+      "symbol": "(module)",
+      "target": {
+        "id": "n-cko-plan-cli",
+        "kind": "node"
+      }
+    },
+    {
+      "id": "l-cko-plan-project",
+      "language": "javascript",
+      "path": "src/cko-plan.mjs",
+      "role": "source",
+      "sha256": "60fceeac65d52dad8c0b5e3c91eaaff671b43b7cd60b016c30c2f7302aab4094",
+      "span": {
+        "endLine": 92,
+        "startLine": 62
+      },
+      "symbol": "projectCkoPlan",
+      "target": {
+        "id": "n-cko-plan-project",
+        "kind": "node"
+      }
+    },
+    {
+      "id": "l-cko-select",
+      "language": "javascript",
+      "path": "src/cko-refs.mjs",
+      "role": "source",
+      "sha256": "74f2677ba4613101df7072c2cd16c692da90b17a138cad37cee5f02331c74067",
+      "span": {
+        "endLine": 29,
+        "startLine": 6
+      },
+      "symbol": "selectCkoReferences",
+      "target": {
+        "id": "n-cko-select",
+        "kind": "node"
+      }
+    },
+    {
+      "id": "l-cli",
+      "language": "javascript",
+      "path": "src/cli.mjs",
+      "role": "source",
+      "sha256": "f5929ea3a556a3757b32284ee8d64a4c22c4df4f2be5d8a2c1b6b18b09effe27",
+      "span": {
+        "endLine": 33,
+        "startLine": 1
+      },
+      "symbol": "(module)",
+      "target": {
+        "id": "n-cli",
+        "kind": "node"
+      }
+    },
+    {
+      "id": "l-compare-load",
+      "language": "javascript",
+      "path": "src/viewer.js",
+      "role": "source",
+      "sha256": "58bf098dfaed9850b4b7d0ff99a36d9bf250e955e13005b3b966a863335d98ad",
+      "span": {
+        "endLine": 131,
+        "startLine": 131
+      },
+      "symbol": "compareLoad",
+      "target": {
+        "id": "n-compare-load",
+        "kind": "node"
+      }
+    },
+    {
+      "id": "l-diff",
+      "language": "javascript",
+      "path": "src/core.mjs",
+      "role": "source",
+      "sha256": "f5a341bf4dd883ea6a17b07b21551709a225239aba63e8086823a70d8e7a6837",
+      "span": {
+        "endLine": 58,
+        "startLine": 55
+      },
+      "symbol": "diff",
+      "target": {
+        "id": "n-diff",
+        "kind": "node"
+      }
+    },
+    {
+      "id": "l-draw",
+      "language": "javascript",
+      "path": "src/viewer.js",
+      "role": "source",
+      "sha256": "58bf098dfaed9850b4b7d0ff99a36d9bf250e955e13005b3b966a863335d98ad",
+      "span": {
+        "endLine": 77,
+        "startLine": 56
+      },
+      "symbol": "draw",
+      "target": {
+        "id": "n-draw",
+        "kind": "node"
+      }
+    },
+    {
+      "id": "l-fit",
+      "language": "javascript",
+      "path": "src/viewer.js",
+      "role": "source",
+      "sha256": "58bf098dfaed9850b4b7d0ff99a36d9bf250e955e13005b3b966a863335d98ad",
+      "span": {
+        "endLine": 52,
+        "startLine": 52
+      },
+      "symbol": "fitZoom",
+      "target": {
+        "id": "n-fit",
+        "kind": "node"
+      }
+    },
+    {
+      "id": "l-impact",
+      "language": "javascript",
+      "path": "src/planning-core.mjs",
+      "role": "source",
+      "sha256": "23cbf2291b03a8ddf5454597b402c4b6cea7ac3e3486edc781037a616a9247ef",
+      "span": {
+        "endLine": 71,
+        "startLine": 37
+      },
+      "symbol": "impactBetween",
+      "target": {
+        "id": "n-impact",
+        "kind": "node"
+      }
+    },
+    {
+      "id": "l-inspect",
+      "language": "javascript",
+      "path": "src/store.mjs",
+      "role": "source",
+      "sha256": "d01dec8b099bbadddd015b19426a2a85e319a2031a5ca4526f4dac5ea919c767",
+      "span": {
+        "endLine": 79,
+        "startLine": 69
+      },
+      "symbol": "ProjectStore.inspectLink",
+      "target": {
+        "id": "n-inspect",
+        "kind": "node"
+      }
+    },
+    {
+      "id": "l-layout",
+      "language": "javascript",
+      "path": "src/layout.mjs",
+      "role": "source",
+      "sha256": "d21ab47ab555af155f60d2ce75768df6f9d125100c5e54b96a6a066994c957ed",
+      "span": {
+        "endLine": 15,
+        "startLine": 3
+      },
+      "symbol": "dotLayout",
+      "target": {
+        "id": "n-layout",
+        "kind": "node"
+      }
+    },
+    {
+      "id": "l-load",
+      "language": "javascript",
+      "path": "src/store.mjs",
+      "role": "source",
+      "sha256": "d01dec8b099bbadddd015b19426a2a85e319a2031a5ca4526f4dac5ea919c767",
+      "span": {
+        "endLine": 37,
+        "startLine": 34
+      },
+      "symbol": "ProjectStore.load",
+      "target": {
+        "id": "n-load",
+        "kind": "node"
+      }
+    },
+    {
+      "id": "l-match",
+      "language": "javascript",
+      "path": "src/observation.mjs",
+      "role": "source",
+      "sha256": "447e0c7f27f6e22ab963ab08acb5d18283c703a4cce56220a405743e307b237b",
+      "span": {
+        "endLine": 38,
+        "startLine": 18
+      },
+      "symbol": "compareImplementation",
+      "target": {
+        "id": "n-match",
+        "kind": "node"
+      }
+    },
+    {
+      "id": "l-mcp-protocol",
+      "language": "javascript",
+      "path": "src/mcp.mjs",
+      "role": "source",
+      "sha256": "6e26cce7fb5f7349414d30a8d8eb9702b80dbf0f12624987b42379208ee50282",
+      "span": {
+        "endLine": 77,
+        "startLine": 50
+      },
+      "symbol": "createProtocol",
+      "target": {
+        "id": "n-mcp-protocol",
+        "kind": "node"
+      }
+    },
+    {
+      "id": "l-mcp-tool-filter",
+      "language": "javascript",
+      "path": "src/mcp.mjs",
+      "role": "source",
+      "sha256": "6e26cce7fb5f7349414d30a8d8eb9702b80dbf0f12624987b42379208ee50282",
+      "span": {
+        "endLine": 40,
+        "startLine": 36
+      },
+      "symbol": "selectTools",
+      "target": {
+        "id": "n-mcp-tool-filter",
+        "kind": "node"
+      }
+    },
+    {
+      "id": "l-mcp-tools",
+      "language": "javascript",
+      "path": "src/mcp.mjs",
+      "role": "source",
+      "sha256": "6e26cce7fb5f7349414d30a8d8eb9702b80dbf0f12624987b42379208ee50282",
+      "span": {
+        "endLine": 34,
+        "startLine": 7
+      },
+      "symbol": "buildTools",
+      "target": {
+        "id": "n-mcp-tools",
+        "kind": "node"
+      }
+    },
+    {
+      "id": "l-merge-view",
+      "language": "javascript",
+      "path": "src/viewer.js",
+      "role": "source",
+      "sha256": "58bf098dfaed9850b4b7d0ff99a36d9bf250e955e13005b3b966a863335d98ad",
+      "span": {
+        "endLine": 34,
+        "startLine": 21
+      },
+      "symbol": "mergeViews",
+      "target": {
+        "id": "n-merge-view",
+        "kind": "node"
+      }
+    },
+    {
+      "id": "l-navigate",
+      "language": "javascript",
+      "path": "src/viewer.js",
+      "role": "source",
+      "sha256": "58bf098dfaed9850b4b7d0ff99a36d9bf250e955e13005b3b966a863335d98ad",
+      "span": {
+        "endLine": 98,
+        "startLine": 98
+      },
+      "symbol": "navigate",
+      "target": {
+        "id": "n-navigate",
+        "kind": "node"
+      }
+    },
+    {
+      "id": "l-patch",
+      "language": "javascript",
+      "path": "src/core.mjs",
+      "role": "source",
+      "sha256": "f5a341bf4dd883ea6a17b07b21551709a225239aba63e8086823a70d8e7a6837",
+      "span": {
+        "endLine": 66,
+        "startLine": 59
+      },
+      "symbol": "applyPatch",
+      "target": {
+        "id": "n-patch",
+        "kind": "node"
+      }
+    },
+    {
+      "id": "l-preview",
+      "language": "javascript",
+      "path": "src/store.mjs",
+      "role": "source",
+      "sha256": "d01dec8b099bbadddd015b19426a2a85e319a2031a5ca4526f4dac5ea919c767",
+      "span": {
+        "endLine": 42,
+        "startLine": 42
+      },
+      "symbol": "ProjectStore.preview",
+      "target": {
+        "id": "n-preview",
+        "kind": "node"
+      }
+    },
+    {
+      "id": "l-project",
+      "language": "javascript",
+      "path": "src/core.mjs",
+      "role": "source",
+      "sha256": "f5a341bf4dd883ea6a17b07b21551709a225239aba63e8086823a70d8e7a6837",
+      "span": {
+        "endLine": 81,
+        "startLine": 67
+      },
+      "symbol": "projection",
+      "target": {
+        "id": "n-project",
+        "kind": "node"
+      }
+    },
+    {
+      "id": "l-render",
+      "language": "javascript",
+      "path": "src/viewer.js",
+      "role": "source",
+      "sha256": "58bf098dfaed9850b4b7d0ff99a36d9bf250e955e13005b3b966a863335d98ad",
+      "span": {
+        "endLine": 97,
+        "startLine": 84
+      },
+      "symbol": "render",
+      "target": {
+        "id": "n-render",
+        "kind": "node"
+      }
+    },
+    {
+      "id": "l-rest",
+      "language": "javascript",
+      "path": "src/server.mjs",
+      "role": "source",
+      "sha256": "43eeaeec5bafb2f6df93712ff57fdca3b7a567dc5682b27e1d8e232eed523e1e",
+      "span": {
+        "endLine": 50,
+        "startLine": 10
+      },
+      "symbol": "createServer",
+      "target": {
+        "id": "n-rest",
+        "kind": "node"
+      }
+    },
+    {
+      "id": "l-side",
+      "language": "javascript",
+      "path": "src/viewer.js",
+      "role": "source",
+      "sha256": "58bf098dfaed9850b4b7d0ff99a36d9bf250e955e13005b3b966a863335d98ad",
+      "span": {
+        "endLine": 112,
+        "startLine": 104
+      },
+      "symbol": "renderSide",
+      "target": {
+        "id": "n-side",
+        "kind": "node"
+      }
+    },
+    {
+      "id": "l-source",
+      "language": "javascript",
+      "path": "src/viewer.js",
+      "role": "source",
+      "sha256": "58bf098dfaed9850b4b7d0ff99a36d9bf250e955e13005b3b966a863335d98ad",
+      "span": {
+        "endLine": 121,
+        "startLine": 117
+      },
+      "symbol": "openLink",
+      "target": {
+        "id": "n-source",
+        "kind": "node"
+      }
+    },
+    {
+      "id": "l-sync",
+      "language": "javascript",
+      "path": "src/viewer.js",
+      "role": "source",
+      "sha256": "58bf098dfaed9850b4b7d0ff99a36d9bf250e955e13005b3b966a863335d98ad",
+      "span": {
+        "endLine": 128,
+        "startLine": 122
+      },
+      "symbol": "loadLive",
+      "target": {
+        "id": "n-sync",
+        "kind": "node"
+      }
+    },
+    {
+      "id": "l-task",
+      "language": "javascript",
+      "path": "src/planning.mjs",
+      "role": "source",
+      "sha256": "fe319cc118054c26d645d226752edd88991613da5d630aa2750ead3b1959a794",
+      "span": {
+        "endLine": 27,
+        "startLine": 17
+      },
+      "symbol": "createTask",
+      "target": {
+        "id": "n-task",
+        "kind": "node"
+      }
+    },
+    {
+      "id": "l-validate",
+      "language": "javascript",
+      "path": "src/core.mjs",
+      "role": "source",
+      "sha256": "f5a341bf4dd883ea6a17b07b21551709a225239aba63e8086823a70d8e7a6837",
+      "span": {
+        "endLine": 52,
+        "startLine": 36
+      },
+      "symbol": "validate",
+      "target": {
+        "id": "n-validate",
+        "kind": "node"
+      }
+    }
+  ],
+  "nodes": [
+    {
+      "actor": "software",
+      "description": "AI・人間向けの共通インターフェース。実際のグラフ処理は共通基盤に委譲。",
+      "id": "n-access",
+      "kind": "module",
+      "label": "AI・API接続"
+    },
+    {
+      "actor": "external",
+      "description": "MCP・REST・CLIを通じてグラフを作成・変更する外部クライアント。Graph Workbench内蔵のAIではない。",
+      "id": "n-ai",
+      "kind": "resource",
+      "label": "外部AI"
+    },
+    {
+      "actor": "software",
+      "description": "ソースの静的観測・設計との照合・対象範囲の抽出。コード生成や実行はしない。",
+      "id": "n-analysis",
+      "kind": "module",
+      "label": "解析・実装検証"
+    },
+    {
+      "actor": "software",
+      "description": "設計・既存観測・提案の3ハッシュを確認し、観測だけ保存する。",
+      "id": "n-analysis-apply",
+      "kind": "function",
+      "label": "観測結果を保存",
+      "parentId": "n-observe"
+    },
+    {
+      "actor": "software",
+      "description": "対象範囲を解析し、設計と観測結果の比較を返す。",
+      "id": "n-analysis-preview",
+      "kind": "function",
+      "label": "解析案を生成",
+      "parentId": "n-observe"
+    },
+    {
+      "actor": "software",
+      "description": "構文木から定義・参照・呼出しを抽出する。Java解析も呼び分ける。",
+      "id": "n-analyze-code",
+      "kind": "function",
+      "label": "JS・TS等の分析",
+      "parentId": "n-observe"
+    },
+    {
+      "actor": "software",
+      "description": "JDKの構文木とシンボル解析を利用する。動的呼出し先は保証しない。",
+      "id": "n-analyze-java",
+      "kind": "function",
+      "label": "Java解析",
+      "parentId": "n-observe"
+    },
+    {
+      "actor": "software",
+      "description": "書込み権限・ロック・競合確認後にアトミックに置換する。",
+      "id": "n-apply",
+      "kind": "function",
+      "label": "変更の反映",
+      "parentId": "n-update"
+    },
+    {
+      "actor": "software",
+      "description": "変更前・変更後・差分の切替。",
+      "id": "n-change",
+      "kind": "module",
+      "label": "変更比較",
+      "parentId": "n-view"
+    },
+    {
+      "actor": "software",
+      "description": "指示と現在の設計・静的解析を照合。最終レビューと実行試験は別途必要。",
+      "id": "n-check",
+      "kind": "function",
+      "label": "実装結果の確認",
+      "parentId": "n-analysis"
+    },
+    {
+      "actor": "software",
+      "description": "ローカルのCKO検索結果から選択済み引用IDだけを抽出する。会話本文を取り込まない。",
+      "id": "n-cko-bridge",
+      "kind": "module",
+      "label": "CKO引用参照",
+      "parentId": "n-access"
+    },
+    {
+      "actor": "software",
+      "description": "指定されたJSON bundleと設計頂点を読取専用で取得する。",
+      "id": "n-cko-cli",
+      "kind": "function",
+      "label": "ローカル参照CLI",
+      "parentId": "n-cko-bridge"
+    },
+    {
+      "actor": "software",
+      "description": "指定されたローカル計画・結果ファイルを読み、閲覧用JSONを返す。実行や承認を行わない。",
+      "id": "n-cko-plan-cli",
+      "kind": "function",
+      "label": "計画の読取CLI",
+      "parentId": "n-cko-bridge"
+    },
+    {
+      "actor": "software",
+      "description": "CKOの計画ダイジェストと依存関係、結果の対応を検証し、安定した頂点IDの設計グラフへ投影する。",
+      "id": "n-cko-plan-project",
+      "kind": "function",
+      "label": "計画と結果の投影",
+      "parentId": "n-cko-bridge"
+    },
+    {
+      "actor": "software",
+      "description": "指定された引用IDを検索結果と照合し、私的な参照メタデータを返す。",
+      "id": "n-cko-select",
+      "kind": "function",
+      "label": "引用IDの照合",
+      "parentId": "n-cko-bridge"
+    },
+    {
+      "actor": "software",
+      "description": "引数からコマンドを選択し、JSON結果を返す。",
+      "id": "n-cli",
+      "kind": "function",
+      "label": "CLI",
+      "parentId": "n-access"
+    },
+    {
+      "actor": "software",
+      "description": "Gitまたはサンプルの2バージョンを読み込む。",
+      "id": "n-compare-load",
+      "kind": "function",
+      "label": "比較取得",
+      "parentId": "n-change"
+    },
+    {
+      "actor": "software",
+      "description": "AIが作成・更新する設計グラフの正本。",
+      "id": "n-design-json",
+      "kind": "resource",
+      "label": "設計JSON",
+      "parentId": "n-storage"
+    },
+    {
+      "actor": "software",
+      "description": "選択した要素の説明、制約、コード参照を表示。",
+      "id": "n-detail",
+      "kind": "module",
+      "label": "頂点・辺の詳細",
+      "parentId": "n-view"
+    },
+    {
+      "actor": "software",
+      "description": "安定IDを使い頂点・辺・参照などの追加、削除、変更を比較する。",
+      "id": "n-diff",
+      "kind": "function",
+      "label": "版の差分",
+      "parentId": "n-graph"
+    },
+    {
+      "actor": "software",
+      "description": "SVGに頂点、矢印、クリック操作を描画する。",
+      "id": "n-draw",
+      "kind": "function",
+      "label": "頂点と辺を描く",
+      "parentId": "n-paint"
+    },
+    {
+      "actor": "software",
+      "description": "キャンバス内にグラフを収める。",
+      "id": "n-fit",
+      "kind": "function",
+      "label": "全体表示・ズーム",
+      "parentId": "n-paint"
+    },
+    {
+      "actor": "software",
+      "description": "過去のグラフやコードをGitコミットから読み出す。",
+      "id": "n-git",
+      "kind": "resource",
+      "label": "Git履歴",
+      "parentId": "n-storage"
+    },
+    {
+      "actor": "software",
+      "description": "グラフとソース参照に共通する構造検証・読み書き・投影・差分の基盤。",
+      "id": "n-graph",
+      "kind": "module",
+      "label": "グラフ管理"
+    },
+    {
+      "actor": "software",
+      "description": "指定頂点や変更ファイルからグラフ上の影響候補を探索する。",
+      "id": "n-impact",
+      "kind": "function",
+      "label": "影響範囲",
+      "parentId": "n-analysis"
+    },
+    {
+      "actor": "software",
+      "description": "許可範囲内のファイルまたはGit blobを読み、ハッシュを照合する。",
+      "id": "n-inspect",
+      "kind": "function",
+      "label": "参照ソース取得",
+      "parentId": "n-graph"
+    },
+    {
+      "actor": "software",
+      "description": "Graphvizが利用できれば座標を計算する。なければビューアー内の簡易配置を使う。",
+      "id": "n-layout",
+      "kind": "function",
+      "label": "自動配置",
+      "parentId": "n-graph"
+    },
+    {
+      "actor": "software",
+      "description": "作業ツリーまたはGit版からJSONを取得し構造検証する。",
+      "id": "n-load",
+      "kind": "function",
+      "label": "グラフ取得",
+      "parentId": "n-graph"
+    },
+    {
+      "actor": "software",
+      "description": "登録ソースのpath・symbol・sha256・行範囲を照合し、直接呼出しを確認。",
+      "id": "n-match",
+      "kind": "function",
+      "label": "設計とコードの照合",
+      "parentId": "n-analysis"
+    },
+    {
+      "actor": "software",
+      "description": "stdioでグラフ操作をAIクライアントに公開。",
+      "id": "n-mcp",
+      "kind": "module",
+      "label": "MCP",
+      "parentId": "n-access"
+    },
+    {
+      "actor": "software",
+      "description": "プロトコル初期化・許可済みツール一覧と同じ集合で引数検証、呼出しを扱う。",
+      "id": "n-mcp-protocol",
+      "kind": "function",
+      "label": "要求の受付",
+      "parentId": "n-mcp"
+    },
+    {
+      "description": "明示された操作名だけを公開・実行可能にする。未知・重複・書込未許可の名前は起動時に拒否する。指定なしは従来の全操作。",
+      "id": "n-mcp-tool-filter",
+      "kind": "function",
+      "label": "操作の限定",
+      "parentId": "n-mcp"
+    },
+    {
+      "actor": "software",
+      "description": "18読取ツール、書込許可時のみ2ツールを登録する。",
+      "id": "n-mcp-tools",
+      "kind": "function",
+      "label": "操作の登録",
+      "parentId": "n-mcp"
+    },
+    {
+      "actor": "software",
+      "description": "変更前後の頂点と辺を統合し差分表示する。",
+      "id": "n-merge-view",
+      "kind": "function",
+      "label": "差分投影",
+      "parentId": "n-change"
+    },
+    {
+      "actor": "software",
+      "description": "内部グラフに入り、階層の表示を更新する。",
+      "id": "n-navigate",
+      "kind": "function",
+      "label": "階層移動",
+      "parentId": "n-view"
+    },
+    {
+      "actor": "software",
+      "description": "設計グラフとは別に、実コードから観測グラフを生成する。",
+      "id": "n-observe",
+      "kind": "module",
+      "label": "コードの静的解析",
+      "parentId": "n-analysis"
+    },
+    {
+      "actor": "software",
+      "description": "静的解析結果。設計JSONとは別ファイル。",
+      "id": "n-observed-json",
+      "kind": "resource",
+      "label": "観測JSON",
+      "parentId": "n-storage"
+    },
+    {
+      "actor": "software",
+      "description": "ノード・有向辺・変更色の描画とズーム。",
+      "id": "n-paint",
+      "kind": "module",
+      "label": "グラフ描画",
+      "parentId": "n-view"
+    },
+    {
+      "actor": "software",
+      "description": "IDベースの追加・置換・削除を検証して新しいグラフを作る。",
+      "id": "n-patch",
+      "kind": "function",
+      "label": "変更操作の適用",
+      "parentId": "n-update"
+    },
+    {
+      "actor": "software",
+      "description": "基準ハッシュと操作を検証し、変更結果を返す。ファイルは変更しない。",
+      "id": "n-preview",
+      "kind": "function",
+      "label": "変更案の検証",
+      "parentId": "n-update"
+    },
+    {
+      "actor": "software",
+      "description": "子階層と外部参照を投影し、同じ種類・方向の辺をまとめる。",
+      "id": "n-project",
+      "kind": "function",
+      "label": "階層投影",
+      "parentId": "n-graph"
+    },
+    {
+      "actor": "software",
+      "description": "現在の階層を投影し、配置を決め、描画する。",
+      "id": "n-render",
+      "kind": "function",
+      "label": "階層表示",
+      "parentId": "n-view"
+    },
+    {
+      "actor": "software",
+      "description": "HTTP要求の認証・ルーティング。書込みには別の権限が必要。",
+      "id": "n-rest",
+      "kind": "function",
+      "label": "REST API",
+      "parentId": "n-access"
+    },
+    {
+      "actor": "software",
+      "description": "選択要素から詳細パネルを組み立てる。",
+      "id": "n-side",
+      "kind": "function",
+      "label": "詳細欄",
+      "parentId": "n-detail"
+    },
+    {
+      "actor": "software",
+      "description": "登録済み参照を解決し、ハッシュ一致時だけ該当行を強調する。",
+      "id": "n-source",
+      "kind": "function",
+      "label": "コード表示",
+      "parentId": "n-detail"
+    },
+    {
+      "actor": "software",
+      "description": "対象プロジェクトの実ファイル。",
+      "id": "n-source-files",
+      "kind": "resource",
+      "label": "ソースコード",
+      "parentId": "n-storage"
+    },
+    {
+      "actor": "software",
+      "description": "Gitとローカルファイル。設計、観測、ソースを別々に保持する。",
+      "id": "n-storage",
+      "kind": "module",
+      "label": "保存データ"
+    },
+    {
+      "actor": "software",
+      "description": "ローカルサーバーから約2.5秒ごとに最新版を取得。不正な更新は最後の正常表示を保持。",
+      "id": "n-sync",
+      "kind": "function",
+      "label": "グラフ取得",
+      "parentId": "n-view"
+    },
+    {
+      "actor": "software",
+      "description": "指定頂点と関連辺・制約・ソース参照を機械可読の指示にする。",
+      "id": "n-task",
+      "kind": "function",
+      "label": "実装指示の作成",
+      "parentId": "n-analysis"
+    },
+    {
+      "actor": "software",
+      "description": "ハッシュで更新競合を検出し、許可された変更のみ一括反映する。",
+      "id": "n-update",
+      "kind": "module",
+      "label": "グラフ更新",
+      "parentId": "n-graph"
+    },
+    {
+      "actor": "software",
+      "description": "スキーマ、参照整合、親子の循環などを検証する。",
+      "id": "n-validate",
+      "kind": "function",
+      "label": "構造検証",
+      "parentId": "n-graph"
+    },
+    {
+      "actor": "software",
+      "description": "人間が設計やソースを理解するための読み取り専用ビューアー。",
+      "id": "n-view",
+      "kind": "module",
+      "label": "閲覧画面"
+    }
+  ],
+  "ports": [],
+  "role": "design",
+  "schemaVersion": "0.1",
+  "title": "Graph Workbench RC4 — 実装構造"
+}

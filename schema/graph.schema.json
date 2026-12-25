@@ -1,0 +1,131 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Graph Workbench design graph v0.1",
+  "type": "object",
+  "required": ["schemaVersion", "graphId", "title", "role", "nodes", "edges"],
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": {"const": "0.1"},
+    "graphId": {"$ref": "#/$defs/id"},
+    "title": {"$ref": "#/$defs/nonempty"},
+    "role": {"enum": ["design", "observed"]},
+    "nodes": {"type": "array", "items": {"$ref": "#/$defs/node"}},
+    "edges": {"type": "array", "items": {"$ref": "#/$defs/edge"}},
+    "ports": {"type": "array", "items": {"$ref": "#/$defs/port"}},
+    "links": {"type": "array", "items": {"$ref": "#/$defs/link"}},
+    "constraints": {"type": "array", "items": {"$ref": "#/$defs/constraint"}},
+    "attrs": {"type": "object"}
+  },
+  "$defs": {
+    "id": {"type": "string", "pattern": "^[a-z][a-z0-9._-]{0,95}$"},
+    "nonempty": {"type": "string", "minLength": 1, "pattern": "\\S"},
+    "kind": {"$ref": "#/$defs/id"},
+    "endpoint": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["nodeId"],
+      "properties": {"nodeId": {"$ref": "#/$defs/id"}, "portId": {"$ref": "#/$defs/id"}}
+    },
+    "reference": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "id"],
+      "properties": {"kind": {"enum": ["node", "edge"]}, "id": {"$ref": "#/$defs/id"}}
+    },
+    "evidence": {
+      "type": "object",
+      "required": ["method"],
+      "additionalProperties": false,
+      "properties": {"method": {"enum": ["ai-inferred", "static-analysis", "runtime-observation", "manual"]}, "note": {"type": "string"}}
+    },
+    "node": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "label", "kind"],
+      "properties": {
+        "id": {"$ref": "#/$defs/id"},
+        "label": {"$ref": "#/$defs/nonempty"},
+        "kind": {"$ref": "#/$defs/kind"},
+        "parentId": {"anyOf": [{"$ref": "#/$defs/id"}, {"type": "null"}]},
+        "description": {"type": "string"},
+        "actor": {"enum": ["human", "ai", "software", "external", "equipment", "unknown"]},
+        "detailState": {"enum": ["draft", "specified", "unspecified"]},
+        "designIds": {"type": "array", "uniqueItems": true, "items": {"$ref": "#/$defs/id"}},
+        "evidence": {"$ref": "#/$defs/evidence"},
+        "attrs": {"type": "object"}
+      }
+    },
+    "edge": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "source", "target", "kind"],
+      "properties": {
+        "id": {"$ref": "#/$defs/id"},
+        "source": {"$ref": "#/$defs/endpoint"},
+        "target": {"$ref": "#/$defs/endpoint"},
+        "kind": {"$ref": "#/$defs/kind"},
+        "label": {"type": "string"},
+        "condition": {"type": "string"},
+        "designIds": {"type": "array", "uniqueItems": true, "items": {"$ref": "#/$defs/id"}},
+        "evidence": {"$ref": "#/$defs/evidence"},
+        "attrs": {"type": "object"}
+      }
+    },
+    "port": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "nodeId", "label", "direction"],
+      "properties": {
+        "id": {"$ref": "#/$defs/id"},
+        "nodeId": {"$ref": "#/$defs/id"},
+        "label": {"$ref": "#/$defs/nonempty"},
+        "direction": {"enum": ["in", "out", "inout"]},
+        "binding": {"$ref": "#/$defs/endpoint"},
+        "description": {"type": "string"},
+        "contract": {"type": "string"},
+        "attrs": {"type": "object"}
+      }
+    },
+    "link": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "target", "role", "path"],
+      "properties": {
+        "id": {"$ref": "#/$defs/id"},
+        "target": {"$ref": "#/$defs/reference"},
+        "role": {"enum": ["source", "test", "artifact", "documentation"]},
+        "path": {"$ref": "#/$defs/nonempty"},
+        "language": {"type": "string"},
+        "symbol": {"$ref": "#/$defs/nonempty"},
+        "span": {
+          "type": "object", "additionalProperties": false,
+          "required": ["startLine", "endLine"],
+          "properties": {"startLine": {"type": "integer", "minimum": 1}, "endLine": {"type": "integer", "minimum": 1}}
+        },
+        "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "gitCommit": {"type": "string", "pattern": "^[0-9a-f]{40}([0-9a-f]{24})?$"},
+        "description": {"type": "string"}
+      }
+    },
+    "constraint": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "target", "statement"],
+      "properties": {
+        "id": {"$ref": "#/$defs/id"},
+        "target": {"$ref": "#/$defs/reference"},
+        "statement": {"$ref": "#/$defs/nonempty"},
+        "rule": {
+          "type": "object", "additionalProperties": false,
+          "required": ["type", "sourceNodeId", "targetNodeId", "edgeKind"],
+          "properties": {
+            "type": {"enum": ["required-relation", "forbidden-relation"]},
+            "sourceNodeId": {"$ref": "#/$defs/id"},
+            "targetNodeId": {"$ref": "#/$defs/id"},
+            "edgeKind": {"$ref": "#/$defs/kind"}
+          }
+        }
+      }
+    }
+  }
+}

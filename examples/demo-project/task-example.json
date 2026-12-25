@@ -1,0 +1,360 @@
+{
+  "ok": true,
+  "result": {
+    "taskVersion": "0.1",
+    "graphId": "demo-order",
+    "designFile": "graphs/design.graph.json",
+    "designBaseSha256": "1accc8c94aa076cab5dc5a04bc54584d6fece1be3f3319a4746cff5918df73e7",
+    "designIntentSha256": "2932cad1daced5240c7dc0ee9b7d63b3f474608d922fcd813e23003acf996d97",
+    "goal": "注文受付処理の確認",
+    "analysisPaths": [
+      "src"
+    ],
+    "specification": {
+      "targetIds": [
+        "n-create"
+      ],
+      "scopeIds": [
+        "n-create"
+      ],
+      "nodes": [
+        {
+          "id": "n-available",
+          "kind": "function",
+          "label": "在庫照会",
+          "parentId": "n-stock",
+          "scopeRole": "boundary"
+        },
+        {
+          "detailState": "draft",
+          "id": "n-backorder",
+          "kind": "activity",
+          "label": "取り寄せ",
+          "parentId": "n-order",
+          "scopeRole": "boundary"
+        },
+        {
+          "id": "n-check",
+          "kind": "function",
+          "label": "入力検証",
+          "parentId": "n-order",
+          "scopeRole": "boundary"
+        },
+        {
+          "id": "n-create",
+          "kind": "function",
+          "label": "注文受付",
+          "parentId": "n-order",
+          "scopeRole": "target"
+        },
+        {
+          "actor": "human",
+          "id": "n-customer",
+          "kind": "business",
+          "label": "顧客対応",
+          "parentId": null,
+          "scopeRole": "boundary"
+        },
+        {
+          "actor": "software",
+          "description": "注文を確認し、処理する",
+          "id": "n-order",
+          "kind": "module",
+          "label": "受注管理",
+          "parentId": null,
+          "scopeRole": "boundary"
+        },
+        {
+          "actor": "software",
+          "id": "n-record",
+          "kind": "module",
+          "label": "注文記録",
+          "parentId": null,
+          "scopeRole": "ancestor"
+        },
+        {
+          "id": "n-save",
+          "kind": "function",
+          "label": "受注保存",
+          "parentId": "n-record",
+          "scopeRole": "boundary"
+        },
+        {
+          "actor": "software",
+          "id": "n-stock",
+          "kind": "module",
+          "label": "在庫管理",
+          "parentId": null,
+          "scopeRole": "ancestor"
+        }
+      ],
+      "edges": [
+        {
+          "condition": "在庫がない場合",
+          "id": "e-backorder",
+          "kind": "transition",
+          "source": {
+            "nodeId": "n-create"
+          },
+          "target": {
+            "nodeId": "n-backorder"
+          }
+        },
+        {
+          "id": "e-customer-order",
+          "kind": "event",
+          "label": "注文を依頼",
+          "source": {
+            "nodeId": "n-customer"
+          },
+          "target": {
+            "nodeId": "n-order",
+            "portId": "p-order-request"
+          }
+        },
+        {
+          "condition": "在庫がある場合",
+          "id": "e-save",
+          "kind": "call",
+          "source": {
+            "nodeId": "n-create"
+          },
+          "target": {
+            "nodeId": "n-save"
+          }
+        },
+        {
+          "id": "e-stock",
+          "kind": "call",
+          "source": {
+            "nodeId": "n-create"
+          },
+          "target": {
+            "nodeId": "n-available"
+          }
+        },
+        {
+          "id": "e-validate",
+          "kind": "call",
+          "source": {
+            "nodeId": "n-create"
+          },
+          "target": {
+            "nodeId": "n-check"
+          }
+        }
+      ],
+      "ports": [
+        {
+          "binding": {
+            "nodeId": "n-create"
+          },
+          "direction": "in",
+          "id": "p-order-request",
+          "label": "注文依頼",
+          "nodeId": "n-order"
+        }
+      ],
+      "links": [
+        {
+          "id": "l-check",
+          "language": "javascript",
+          "path": "src/order.js",
+          "role": "source",
+          "sha256": "312060e06af52fb65c7782eb5e135826652aeb6e80e00ae84caae548f21e5c7a",
+          "span": {
+            "endLine": 4,
+            "startLine": 2
+          },
+          "symbol": "validate",
+          "target": {
+            "id": "n-check",
+            "kind": "node"
+          }
+        },
+        {
+          "id": "l-check-test",
+          "language": "javascript",
+          "path": "tests/order.test.js",
+          "role": "test",
+          "sha256": "531292f3a255c14aa338c93bed42a4d515147ac35c7ddb76bb6108ad8f43c656",
+          "span": {
+            "endLine": 6,
+            "startLine": 4
+          },
+          "symbol": "empty order rejected",
+          "target": {
+            "id": "n-check",
+            "kind": "node"
+          }
+        },
+        {
+          "id": "l-create",
+          "language": "javascript",
+          "path": "src/order.js",
+          "role": "source",
+          "sha256": "312060e06af52fb65c7782eb5e135826652aeb6e80e00ae84caae548f21e5c7a",
+          "span": {
+            "endLine": 15,
+            "startLine": 11
+          },
+          "symbol": "createOrder",
+          "target": {
+            "id": "n-create",
+            "kind": "node"
+          }
+        },
+        {
+          "id": "l-save",
+          "language": "javascript",
+          "path": "src/order.js",
+          "role": "source",
+          "sha256": "312060e06af52fb65c7782eb5e135826652aeb6e80e00ae84caae548f21e5c7a",
+          "span": {
+            "endLine": 10,
+            "startLine": 8
+          },
+          "symbol": "saveOrder",
+          "target": {
+            "id": "n-save",
+            "kind": "node"
+          }
+        },
+        {
+          "id": "l-stock",
+          "language": "javascript",
+          "path": "src/order.js",
+          "role": "source",
+          "sha256": "312060e06af52fb65c7782eb5e135826652aeb6e80e00ae84caae548f21e5c7a",
+          "span": {
+            "endLine": 7,
+            "startLine": 5
+          },
+          "symbol": "lookupStock",
+          "target": {
+            "id": "n-available",
+            "kind": "node"
+          }
+        }
+      ],
+      "constraints": [
+        {
+          "id": "c-before-save",
+          "statement": "入力検証は保存より先に行われること。実行順序の証明はP1の対象外。",
+          "target": {
+            "id": "n-create",
+            "kind": "node"
+          }
+        },
+        {
+          "id": "c-validate",
+          "rule": {
+            "edgeKind": "call",
+            "sourceNodeId": "n-create",
+            "targetNodeId": "n-check",
+            "type": "required-relation"
+          },
+          "statement": "受注時に入力検証を呼び出す。",
+          "target": {
+            "id": "n-create",
+            "kind": "node"
+          }
+        }
+      ]
+    },
+    "sourceBaseline": [
+      {
+        "id": "l-check",
+        "path": "src/order.js",
+        "role": "source",
+        "target": {
+          "id": "n-check",
+          "kind": "node"
+        },
+        "status": "matched",
+        "actualSha256": "312060e06af52fb65c7782eb5e135826652aeb6e80e00ae84caae548f21e5c7a"
+      },
+      {
+        "id": "l-check-test",
+        "path": "tests/order.test.js",
+        "role": "test",
+        "target": {
+          "id": "n-check",
+          "kind": "node"
+        },
+        "status": "matched",
+        "actualSha256": "531292f3a255c14aa338c93bed42a4d515147ac35c7ddb76bb6108ad8f43c656"
+      },
+      {
+        "id": "l-create",
+        "path": "src/order.js",
+        "role": "source",
+        "target": {
+          "id": "n-create",
+          "kind": "node"
+        },
+        "status": "matched",
+        "actualSha256": "312060e06af52fb65c7782eb5e135826652aeb6e80e00ae84caae548f21e5c7a"
+      },
+      {
+        "id": "l-save",
+        "path": "src/order.js",
+        "role": "source",
+        "target": {
+          "id": "n-save",
+          "kind": "node"
+        },
+        "status": "matched",
+        "actualSha256": "312060e06af52fb65c7782eb5e135826652aeb6e80e00ae84caae548f21e5c7a"
+      },
+      {
+        "id": "l-stock",
+        "path": "src/order.js",
+        "role": "source",
+        "target": {
+          "id": "n-available",
+          "kind": "node"
+        },
+        "status": "matched",
+        "actualSha256": "312060e06af52fb65c7782eb5e135826652aeb6e80e00ae84caae548f21e5c7a"
+      }
+    ],
+    "candidateFiles": {
+      "target": [
+        "src/order.js"
+      ],
+      "boundary": [
+        "tests/order.test.js"
+      ]
+    },
+    "gitBaseline": null,
+    "instructions": [
+      "対象範囲と境界の関係・ポート・制約を先に確認する。記載されていない業務意味や要件を勝手に追加しない。",
+      "対象頂点のソース参照を確認し、未接続のものは実際のコードに対応づける。候補ファイルは許可リストではない。",
+      "設計の意味を変える必要があれば実装を中断し、設計変更案と影響範囲を提示して承認を求める。",
+      "実装後にソース/テスト参照のシンボル・行範囲・SHA-256を再確認する。同じ意味の参照更新のみ許容する。",
+      "テストは利用者が許可した既存コマンドで別途実行し、実行結果と未検証事項を報告する。このツール自体は実行しない。",
+      "check-taskで静的比較を再実行し、未確定・追加関係・禁止関係候補を人間に報告する。静的検出は実行時の正しさを証明しない。"
+    ],
+    "acceptance": {
+      "staticDirectCalls": [
+        "e-save",
+        "e-stock",
+        "e-validate"
+      ],
+      "graphConstraints": [
+        "c-before-save",
+        "c-validate"
+      ],
+      "manualRelations": [
+        "e-backorder",
+        "e-customer-order"
+      ],
+      "testLinks": [
+        "l-check-test"
+      ],
+      "testsMustBeReported": true
+    },
+    "taskSha256": "806bc6f09f8aa5b2786549a2587e139b63522bce689acadaf9d0205bdb2d2f0e"
+  }
+}

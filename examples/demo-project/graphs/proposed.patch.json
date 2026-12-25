@@ -1,0 +1,31 @@
+{
+  "baseSha256": "1accc8c94aa076cab5dc5a04bc54584d6fece1be3f3319a4746cff5918df73e7",
+  "operations": [
+    {
+      "collection": "nodes",
+      "op": "add",
+      "value": {
+        "detailState": "draft",
+        "id": "n-audit",
+        "kind": "activity",
+        "label": "監査記録",
+        "parentId": "n-order"
+      }
+    },
+    {
+      "collection": "edges",
+      "op": "add",
+      "value": {
+        "condition": "注文受付時",
+        "id": "e-audit",
+        "kind": "call",
+        "source": {
+          "nodeId": "n-create"
+        },
+        "target": {
+          "nodeId": "n-audit"
+        }
+      }
+    }
+  ]
+}

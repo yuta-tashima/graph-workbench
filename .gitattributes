@@ -1,0 +1,6 @@
+# Graph source anchors use exact UTF-8 bytes; preserve LF on every platform.
+* text=auto eol=lf
+*.png -text
+*.jpg -text
+*.jpeg -text
+*.zip -text

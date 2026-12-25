@@ -1,0 +1,315 @@
+{
+  "constraints": [
+    {
+      "id": "c-before-save",
+      "statement": "入力検証は保存より先に行われること。実行順序の証明はP1の対象外。",
+      "target": {
+        "id": "n-create",
+        "kind": "node"
+      }
+    },
+    {
+      "id": "c-notify-mock",
+      "rule": {
+        "edgeKind": "call",
+        "sourceNodeId": "n-create",
+        "targetNodeId": "n-order-notify",
+        "type": "required-relation"
+      },
+      "statement": "正常受注のみ結果に notification.event = \"order.accepted\" を付加。外部送信なし。入力不正・在庫不足では通知なし。",
+      "target": {
+        "id": "n-create",
+        "kind": "node"
+      }
+    },
+    {
+      "id": "c-validate",
+      "rule": {
+        "edgeKind": "call",
+        "sourceNodeId": "n-create",
+        "targetNodeId": "n-check",
+        "type": "required-relation"
+      },
+      "statement": "受注時に入力検証を呼び出す。",
+      "target": {
+        "id": "n-create",
+        "kind": "node"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "condition": "在庫がない場合",
+      "id": "e-backorder",
+      "kind": "transition",
+      "source": {
+        "nodeId": "n-create"
+      },
+      "target": {
+        "nodeId": "n-backorder"
+      }
+    },
+    {
+      "id": "e-customer-order",
+      "kind": "event",
+      "label": "注文を依頼",
+      "source": {
+        "nodeId": "n-customer"
+      },
+      "target": {
+        "nodeId": "n-order",
+        "portId": "p-order-request"
+      }
+    },
+    {
+      "id": "e-query",
+      "kind": "data",
+      "label": "問い合わせ",
+      "source": {
+        "nodeId": "n-customer"
+      },
+      "target": {
+        "nodeId": "n-stock"
+      }
+    },
+    {
+      "id": "e-record-stock",
+      "kind": "dependency",
+      "label": "在庫情報に依存",
+      "source": {
+        "nodeId": "n-save"
+      },
+      "target": {
+        "nodeId": "n-available"
+      }
+    },
+    {
+      "condition": "在庫がある場合",
+      "id": "e-save",
+      "kind": "call",
+      "source": {
+        "nodeId": "n-create"
+      },
+      "target": {
+        "nodeId": "n-save"
+      }
+    },
+    {
+      "id": "e-stock",
+      "kind": "call",
+      "source": {
+        "nodeId": "n-create"
+      },
+      "target": {
+        "nodeId": "n-available"
+      }
+    },
+    {
+      "id": "e-validate",
+      "kind": "call",
+      "source": {
+        "nodeId": "n-create"
+      },
+      "target": {
+        "nodeId": "n-check"
+      }
+    },
+    {
+      "id": "n-create-to-notify",
+      "kind": "call",
+      "source": {
+        "nodeId": "n-create"
+      },
+      "target": {
+        "nodeId": "n-order-notify"
+      }
+    }
+  ],
+  "graphId": "demo-order",
+  "links": [
+    {
+      "id": "l-check",
+      "language": "javascript",
+      "path": "src/order.js",
+      "role": "source",
+      "sha256": "5419f0cbd7994d5fe6eb81104c54b4bdfc1354b0fbd8e6870b2d487ed6c7f6eb",
+      "span": {
+        "endLine": 4,
+        "startLine": 2
+      },
+      "symbol": "validate",
+      "target": {
+        "id": "n-check",
+        "kind": "node"
+      }
+    },
+    {
+      "id": "l-check-test",
+      "language": "javascript",
+      "path": "tests/order.test.js",
+      "role": "test",
+      "sha256": "531292f3a255c14aa338c93bed42a4d515147ac35c7ddb76bb6108ad8f43c656",
+      "span": {
+        "endLine": 6,
+        "startLine": 4
+      },
+      "symbol": "empty order rejected",
+      "target": {
+        "id": "n-check",
+        "kind": "node"
+      }
+    },
+    {
+      "id": "l-create",
+      "language": "javascript",
+      "path": "src/order.js",
+      "role": "source",
+      "sha256": "5419f0cbd7994d5fe6eb81104c54b4bdfc1354b0fbd8e6870b2d487ed6c7f6eb",
+      "span": {
+        "endLine": 18,
+        "startLine": 14
+      },
+      "symbol": "createOrder",
+      "target": {
+        "id": "n-create",
+        "kind": "node"
+      }
+    },
+    {
+      "id": "l-notify-source",
+      "language": "javascript",
+      "path": "src/order.js",
+      "role": "source",
+      "sha256": "5419f0cbd7994d5fe6eb81104c54b4bdfc1354b0fbd8e6870b2d487ed6c7f6eb",
+      "span": {
+        "endLine": 13,
+        "startLine": 11
+      },
+      "symbol": "notifyCustomer",
+      "target": {
+        "id": "n-order-notify",
+        "kind": "node"
+      }
+    },
+    {
+      "id": "l-save",
+      "language": "javascript",
+      "path": "src/order.js",
+      "role": "source",
+      "sha256": "5419f0cbd7994d5fe6eb81104c54b4bdfc1354b0fbd8e6870b2d487ed6c7f6eb",
+      "span": {
+        "endLine": 10,
+        "startLine": 8
+      },
+      "symbol": "saveOrder",
+      "target": {
+        "id": "n-save",
+        "kind": "node"
+      }
+    },
+    {
+      "id": "l-stock",
+      "language": "javascript",
+      "path": "src/order.js",
+      "role": "source",
+      "sha256": "5419f0cbd7994d5fe6eb81104c54b4bdfc1354b0fbd8e6870b2d487ed6c7f6eb",
+      "span": {
+        "endLine": 7,
+        "startLine": 5
+      },
+      "symbol": "lookupStock",
+      "target": {
+        "id": "n-available",
+        "kind": "node"
+      }
+    }
+  ],
+  "nodes": [
+    {
+      "id": "n-available",
+      "kind": "function",
+      "label": "在庫照会",
+      "parentId": "n-stock"
+    },
+    {
+      "detailState": "draft",
+      "id": "n-backorder",
+      "kind": "activity",
+      "label": "取り寄せ",
+      "parentId": "n-order"
+    },
+    {
+      "id": "n-check",
+      "kind": "function",
+      "label": "入力検証",
+      "parentId": "n-order"
+    },
+    {
+      "id": "n-check-items",
+      "kind": "operation",
+      "label": "商品有無の検証",
+      "parentId": "n-check"
+    },
+    {
+      "id": "n-create",
+      "kind": "function",
+      "label": "注文受付",
+      "parentId": "n-order"
+    },
+    {
+      "actor": "human",
+      "id": "n-customer",
+      "kind": "business",
+      "label": "顧客対応",
+      "parentId": null
+    },
+    {
+      "actor": "software",
+      "description": "注文を確認し、処理する",
+      "id": "n-order",
+      "kind": "module",
+      "label": "受注管理",
+      "parentId": null
+    },
+    {
+      "id": "n-order-notify",
+      "kind": "function",
+      "label": "Notify Customer",
+      "parentId": "n-order"
+    },
+    {
+      "actor": "software",
+      "id": "n-record",
+      "kind": "module",
+      "label": "注文記録",
+      "parentId": null
+    },
+    {
+      "id": "n-save",
+      "kind": "function",
+      "label": "受注保存",
+      "parentId": "n-record"
+    },
+    {
+      "actor": "software",
+      "id": "n-stock",
+      "kind": "module",
+      "label": "在庫管理",
+      "parentId": null
+    }
+  ],
+  "ports": [
+    {
+      "binding": {
+        "nodeId": "n-create"
+      },
+      "direction": "in",
+      "id": "p-order-request",
+      "label": "注文依頼",
+      "nodeId": "n-order"
+    }
+  ],
+  "role": "design",
+  "schemaVersion": "0.1",
+  "title": "受注業務とシステム（架空例）"
+}
