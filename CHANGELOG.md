@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.6.0-rc.5 — Windows Git root compatibility
+
+- Resolve native repository roots and compare physical directory identity when path spellings differ; continue rejecting nested project roots.
+- Add a Git directory alias/nested-root regression test; run all CI matrix jobs independently.
+- Refresh self-design source anchors and remove one trailing whitespace.
+
 ## 0.6.0-rc.4 — initial public release candidate
 
 - Minimal read-only hierarchical directed-graph viewer, source links, graph revision comparisons and offline examples.

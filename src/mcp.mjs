@@ -1,7 +1,7 @@
 import {createTask,checkTask,impactCurrent,impactGit,impactPatch} from './planning.mjs';
 import {previewAnalysis,applyAnalysis,loadObserved,observedStore,compareImplementation} from './observation.mjs';
 import readline from 'node:readline';import {ProjectStore,config} from './store.mjs';import {schemaErrors,GraphError} from './core.mjs';import {PATCH_SCHEMA} from './schemas.mjs';
-const modern='2026-07-28',legacy='2025-11-25',versions=[modern,legacy],serverInfo={name:'graph-workbench',version:'0.6.0-rc.4'},metaKey='io.modelcontextprotocol/protocolVersion';
+const modern='2026-07-28',legacy='2025-11-25',versions=[modern,legacy],serverInfo={name:'graph-workbench',version:'0.6.0-rc.5'},metaKey='io.modelcontextprotocol/protocolVersion';
 const shape=(properties={},required=[])=>({type:'object',properties,required,additionalProperties:false});
 const id={type:'string',pattern:'^[a-z][a-z0-9._-]{0,95}$'},ref={type:'string'},kind={enum:['node','edge']},str={type:'string'};
 function buildTools(store){

@@ -30,7 +30,7 @@ export function scopeSpecification(g,ids){
  const ancestors=new Set(direct);for(const id of direct){let p=m.nodes.get(id)?.parentId;while(p!=null){ancestors.add(p);p=m.nodes.get(p)?.parentId}}
  const ports=(g.ports||[]).filter(p=>direct.has(p.nodeId)||p.binding&&direct.has(p.binding.nodeId)||edges.some(e=>[e.source.portId,e.target.portId].includes(p.id)));
  for(const p of ports){ancestors.add(p.nodeId);if(p.binding)ancestors.add(p.binding.nodeId)}
- const links=(g.links||[]).filter(l=>relevant(l.target)||l.target.kind==='node'&&scopeAncestors.has(l.target.id)); 
+ const links=(g.links||[]).filter(l=>relevant(l.target)||l.target.kind==='node'&&scopeAncestors.has(l.target.id));
  if(ancestors.size>MAX_IMPACT||edges.length>2000||links.length>2000||constraints.length>1000||ports.length>1000)fail('仕様コンテキスト上限。対象を分割してください','SCOPE_LIMIT',413);
  return {targetIds:uniq(ids),scopeIds:uniq([...scope]),nodes:g.nodes.filter(n=>ancestors.has(n.id)).map(n=>({...n,scopeRole:scope.has(n.id)?'target':direct.has(n.id)?'boundary':'ancestor'})),edges,ports,links,constraints};
 }

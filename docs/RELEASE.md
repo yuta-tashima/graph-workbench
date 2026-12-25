@@ -1,4 +1,8 @@
-# Release candidate 0.6.0-rc.4
+# Release candidate 0.6.0-rc.5
+
+## RC5 compatibility fix
+
+The initial public RC4 GitHub Actions run passed Linux/Node 22 and 24 but Windows/Node 24 failed four Git comparison-dependent tests; Windows/Node 22 was cancelled by matrix fail-fast. RC5 uses native real paths and verifies physical directory identity when the path strings differ. A regression test covers directory aliases and rejection of nested roots. Matrix fail-fast is disabled; see GitHub Actions for actual hosted results. RC4 remains available as historical prerelease.
 
 ## Ready for review
 

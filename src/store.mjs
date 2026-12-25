@@ -27,7 +27,7 @@ export class ProjectStore{
   return actual
  }
  commit(ref){if(typeof ref!=='string'||ref.length>200||!/^[A-Za-z0-9][A-Za-z0-9._/~^+-]*$/.test(ref)||ref.includes('..'))fail('Git refの形式が不正です','REF',400);
-  const top=decode(git(this.root,['rev-parse','--show-toplevel'],8192)).trim();if(fs.realpathSync(top)!==this.root)fail('Git比較にはリポジトリルートを指定してください','ROOT',400);
+  const top=decode(git(this.root,['rev-parse','--show-toplevel'],8192)).trim();const topReal=fs.realpathSync.native(top),rootReal=fs.realpathSync.native(this.root);if(topReal!==rootReal){const a=fs.statSync(topReal,{bigint:true}),b=fs.statSync(rootReal,{bigint:true});if(a.ino===0n||a.dev!==b.dev||a.ino!==b.ino)fail('Git比較にはリポジトリルートを指定してください','ROOT',400)}
   const id=decode(git(this.root,['rev-parse','--verify','--end-of-options',ref+'^{commit}'],8192)).trim();if(!/^[a-f0-9]{40}([a-f0-9]{24})?$/.test(id))fail('コミットの解決に失敗しました','REF',400);return id
  }
  blob(rel,commit,max){if(!pathAllowed(rel)||secretPath(rel))fail('許可されていないパスです','UNSAFE_PATH',403);return git(this.root,['show',commit+':'+rel],max)}
